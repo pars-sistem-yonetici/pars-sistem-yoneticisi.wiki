@@ -71,7 +71,7 @@ Uygulama, güncelleme kaynağı olarak GitHub Pages üzerindeki `downloads/lates
 - [Tüm sürümler](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases)
 - [Tanıtım ve indirme sitesi](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/)
 - [Blogger duyuru sayfası](https://parssistemyonetici.blogspot.com/)
-- [Gövenlik ve kynak kodu](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/tree/main/src)
+- [Güvenlik ve kaynak kodu](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/tree/main/src)
 
 ## Destek ve lisans
 
