@@ -4,18 +4,27 @@
 
 **Dil / Language:** [🇹🇷 Türkçe](#turkce) · [🇬🇧 English](#english)
 
-Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazılım yöneticisi paneli. Güncel sürüm: **1.3.0**.
+Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazılım yöneticisi paneli. Güncel sürüm: **1.4.0**.
 
 ## ⬇️ Hızlı başlangıç
 
 1. [Son sürümü indirin](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest).
-2. `Pars.Sistem.Yoneticisi.Setup.1.3.0.exe` dosyasını çalıştırın ve UAC onayını verin. Kurulum eski sürümü algılar; yükseltmede kaldırıp yeniden kurar, uygulama verilerinizi korur. Kurucu `winget.exe` eksikse Microsoft.WinGet.Client üzerinden resmi kaynaktan sessizce kurar; kurulum başarısız olsa bile uygulama yarım kalmaz.
+2. `Pars.Sistem.Yoneticisi.Setup.1.4.0.exe` dosyasını çalıştırın ve UAC onayını verin. Kurulum eski sürümü algılar; yükseltmede kaldırıp yeniden kurar, uygulama verilerinizi korur. Kurucu `winget.exe` eksikse Microsoft.WinGet.Client üzerinden resmi kaynaktan sessizce kurar; kurulum başarısız olsa bile uygulama yarım kalmaz.
 3. Kurulum gerektirmeyen sürüm için `ParsSistemYoneticisi-Portable.exe` dosyasını kullanın. Portable sürümde winget eksikse **Ayarlar → Gerekli bileşenler** panelinden kurabilirsiniz.
 4. İndirilen dosyayı [indirme sayfasındaki](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) veya aşağıdaki SHA-256 özetleriyle doğrulayabilirsiniz.
 
 İmzasız dağıtım nedeniyle SmartScreen uyarısı çıkabilir; özet doğrulaması dosyanın bütünlüğünü gösterir.
 
-## 🆕 1.3.0’da yenilikler
+## 🆕 1.4.0’da yenilikler
+
+- **Sekiz salt-okunur güvenlik motoru:** signatures, heuristics, scripts, integrity, persistence, defender, hosts ve browser. Her motor ayrı izlenir ve iptal edilebilir; scanned alanı gerçek incelenen nesne sayısını gösterir.
+- **Bulgu raporu:** Arama, motor/ciddiyet filtreleri, metin ve JSON dışa aktarma; bulgu başlıkları ve ayrıntıları İngilizcede çevrilir.
+- **Tam İngilizce denetimi:** Ana süreç mesajları, doğrulama hataları, güncelleyici iletileri ve 480 anahtarlık uygulama kataloğu İngilizceye taşındı.
+- **Renkli ikonlar:** Katalog kartlarında renkli favicon; kurulu uygulama ikonu DisplayIcon üzerinden 500 uygulamaya kadar çıkarılıyor.
+- **Güncelleme sonrası yeniden başlatma:** NSIS kurulumu tamamlandığında uygulama kendiliğinden açılır; portable sürümde otomatik yeniden başlatma yoktur.
+- **Güvenlik modeli korundu:** Yönetici izni, açık onay, zorunlu yedek, salt-okunur tarama, timeout’lar ve dışlanan yollar değişmedi.
+
+**1.3.0’dan gelenler:**
 
 - **Uygulama ikonları tamamlandı:** 249 uygulamanın 35 mevcut ikonu denetlendi; 127 uygulamaya yeni ikon eklendi, 7 bozuk favicon düzeltildi. Kütüphane kartlarında eksik veya hatalı logo kalmadı.
 - **Doğrulanmış ikon kaynakları:** 155 uygulama Simple Icons vektör logosu (sabit sürüm `16.38.1`), 6 uygulama doğrulanmış doğrudan URL, 1 uygulama yerel SVG kullanıyor. Toplam 162 açık ikon ve 87 çalışan favicon yedeği var; tüm adresler HTTP 200 doğrulandı.
@@ -36,6 +45,7 @@ Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazı
 | **Anasayfa** | CPU, RAM, boş depolama ve disk birim adları; sistem özeti. |
 | **Kurulu Uygulamalar** | Yüklü yazılımları listeler, kaldırma ve detayları sunar. |
 | **Güncellemeler** | winget yanında Chocolatey, npm ve Scoop kaynaklarından da salt-okunur tarama; ikonlar ve mevcut sürüm rozeti. |
+| **Kötü Amaçlı Yazılım** | Sekiz yerel, salt-okunur motor; arama/filtre ve metin/JSON raporu. Dosya silmez, işlem sonlandırmaz, kayıt yazmaz. |
 | **Uygulama Kütüphanesi** | Kategorilere göre gruplanmış önerilen yazılımlar; seçip toplu yükleme. |
 | **Disk Temizleme** | Güvenli önbellek klasörleri; koruma ve açık onay. |
 | **Kayıt Defteri** | Salt okunur tarama, zorunlu `.reg` yedeğiyle sınırlı düzeltme. |
@@ -55,12 +65,12 @@ Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazı
 
 ## ⬇️ İndirme ve doğrulama
 
-- **Kurulum:** `Pars.Sistem.Yoneticisi.Setup.1.3.0.exe` — 85.427.326 bayt; SHA-256: `55567ec3e35f5fb04cd0cb1a24c816a2f226a7e03334b49ea734428d295c4677`
-- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 85.213.148 bayt; SHA-256: `3f25e54013bfd1d97bd6304027aaa14c25209e59f62f767c776db85ade160493`
+- **Kurulum:** `Pars.Sistem.Yoneticisi.Setup.1.4.0.exe` — 85.463.607 bayt; SHA-256: `59981085f2d3ad08b1ab516004300a27108a668073470b43ad5c1fd3c9ab445a`
+- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 85.249.524 bayt; SHA-256: `b8a30016cccd35a68929493ea68a5354c75fb309804fb5d92929c1feeeef4cc7`
 
 ## 🔄 Güncelleme
 
-Uygulama, güncelleme kaynağı olarak GitHub Pages üzerindeki `downloads/latest.json` dosyasını kullanır. Yeni sürüm bildirimi geldiğinde indirme ve kurulum yalnızca sizin onayınızla başlar. Ayarlar → **Uygulama güncelleyici** ile kontrolü istediğiniz zaman tetikleyebilirsiniz. İndirilen dosya SHA-512 ile doğrulanır; yalnızca daha yeni bir sürüm varsa güncelleme önerilir.
+Uygulama, güncelleme kaynağı olarak GitHub Pages üzerindeki `downloads/latest.json` dosyasını kullanır. 1.4.0 ile kurulum tamamlandığında uygulama otomatik yeniden açılır. Yeni sürüm bildirimi geldiğinde indirme ve kurulum yalnızca sizin onayınızla başlar. Ayarlar → **Uygulama güncelleyici** ile kontrolü istediğiniz zaman tetikleyebilirsiniz. İndirilen dosya SHA-512 ile doğrulanır; yalnızca daha yeni bir sürüm varsa güncelleme önerilir.
 
 ## ❓ Sık sorulan sorular
 
@@ -77,7 +87,7 @@ Uygulama, güncelleme kaynağı olarak GitHub Pages üzerindeki `downloads/lates
 ## 🔗 Bağlantılar
 
 - [Depo](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
-- [1.3.0 sürümü ve indirmeler](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.3.0)
+- [1.4.0 sürümü ve indirmeler](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.4.0)
 - [Tüm sürümler](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases)
 - [Tanıtım ve indirme sitesi](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/)
 - [Blogger duyuru sayfası](https://parssistemyonetici.blogspot.com/)
@@ -98,18 +108,27 @@ Proje [MIT Lisansı](https://github.com/pars-sistem-yonetici/pars-sistem-yonetic
 
 **Language / Dil:** [🇹🇷 Türkçe](#turkce) · [🇬🇧 English](#english)
 
-A winget-based system maintenance and software management panel for Windows 10 (1809+) / Windows 11 x64. Current version: **1.3.0**.
+A winget-based system maintenance and software management panel for Windows 10 (1809+) / Windows 11 x64. Current version: **1.4.0**.
 
 ## ⬇️ Quick start
 
 1. [Download the latest release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest).
-2. Run `Pars.Sistem.Yoneticisi.Setup.1.3.0.exe` and approve UAC. The installer detects older versions; during an upgrade it removes and reinstalls them while preserving your application data. If `winget.exe` is missing, it installs it silently from the official Microsoft.WinGet.Client source; even if that step fails, the application install still completes.
+2. Run `Pars.Sistem.Yoneticisi.Setup.1.4.0.exe` and approve UAC. The installer detects older versions; during an upgrade it removes and reinstalls them while preserving your application data. If `winget.exe` is missing, it installs it silently from the official Microsoft.WinGet.Client source; even if that step fails, the application install still completes.
 3. For a no-install build, use `ParsSistemYoneticisi-Portable.exe`. If winget is missing in the portable build, install it from **Settings → Required components**.
 4. Verify the downloaded file with the checksums on the [download page](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) or below.
 
 Because the distribution is unsigned, SmartScreen may warn you; checksum verification confirms file integrity.
 
-## 🆕 What's new in 1.3.0
+## 🆕 What's new in 1.4.0
+
+- **Eight read-only security engines:** signatures, heuristics, scripts, integrity, persistence, defender, hosts and browser. Each engine has its own progress/cancel control; scanned reports real inspected object counts.
+- **Usable findings report:** Search, engine/severity filters, text and JSON export; finding titles and details are translated in English.
+- **Full English coverage:** Main-process messages, validation errors, updater communication and the 480-key application catalog are localized. No visible Turkish JSX or missing/duplicate keys remain.
+- **Colorful icons:** Color favicons in the catalog; installed-app icons via DisplayIcon for up to 500 apps.
+- **Restart after update:** The NSIS installer relaunches the app automatically; portable builds do not restart automatically.
+- **Security model unchanged:** Administrator permission, explicit approval, mandatory backups, read-only scanning, timeouts and exclusions are unchanged.
+
+**Carried over from 1.3.0:**
 
 - **App icons completed:** All 35 existing icons were audited across 249 applications; 127 new icons were added and 7 broken favicon links were fixed. No missing or incorrect logos remain in the library.
 - **Verified icon sources:** 155 apps use Simple Icons vector logos (pinned `16.38.1`), 6 use verified direct URLs and 1 uses a local SVG. There are 162 open icons and 87 working favicon fallbacks; every URL returned HTTP 200.
@@ -130,6 +149,7 @@ Because the distribution is unsigned, SmartScreen may warn you; checksum verific
 | **Home** | CPU, RAM, free storage and disk volume names; system summary. |
 | **Installed Apps** | Lists installed software with uninstall and details. |
 | **Updates** | Read-only scanning from winget plus Chocolatey, npm and Scoop; icons and current-version badge. |
+| **Malware** | Eight local read-only engines with search/filter and text/JSON reports; no file deletion, process termination or registry writes. |
 | **Application Library** | Recommended software grouped by category; select and install in bulk. |
 | **Disk Cleanup** | Safe cache folders with protection and explicit approval. |
 | **Registry** | Read-only scanning; limited fixes with a mandatory `.reg` backup. |
@@ -149,12 +169,12 @@ Because the distribution is unsigned, SmartScreen may warn you; checksum verific
 
 ## ⬇️ Download and verification
 
-- **Installer:** `Pars.Sistem.Yoneticisi.Setup.1.3.0.exe` — 85,427,326 bytes; SHA-256: `55567ec3e35f5fb04cd0cb1a24c816a2f226a7e03334b49ea734428d295c4677`
-- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 85,213,148 bytes; SHA-256: `3f25e54013bfd1d97bd6304027aaa14c25209e59f62f767c776db85ade160493`
+- **Installer:** `Pars.Sistem.Yoneticisi.Setup.1.4.0.exe` — 85,463,607 bytes; SHA-256: `59981085f2d3ad08b1ab516004300a27108a668073470b43ad5c1fd3c9ab445a`
+- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 85,249,524 bytes; SHA-256: `b8a30016cccd35a68929493ea68a5354c75fb309804fb5d92929c1feeeef4cc7`
 
 ## 🔄 Updates
 
-The app uses `downloads/latest.json` on GitHub Pages as its update source. When a new release notification arrives, downloading and installation start only with your approval. You can trigger the check any time via Settings → **App updater**. The downloaded file is verified with SHA-512; an update is offered only when a newer version is available.
+The app uses `downloads/latest.json` on GitHub Pages as its update source. With 1.4.0 the app relaunches automatically after the installer finishes. When a new release notification arrives, downloading and installation start only with your approval. You can trigger the check any time via Settings → **App updater**. The downloaded file is verified with SHA-512; an update is offered only when a newer version is available.
 
 ## ❓ Frequently asked questions
 
@@ -171,7 +191,7 @@ The app uses `downloads/latest.json` on GitHub Pages as its update source. When 
 ## 🔗 Links
 
 - [Repository](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
-- [1.3.0 release and downloads](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.3.0)
+- [1.4.0 release and downloads](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.4.0)
 - [All releases](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases)
 - [Website and download portal](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/)
 - [Blogger announcement page](https://parssistemyonetici.blogspot.com/)
