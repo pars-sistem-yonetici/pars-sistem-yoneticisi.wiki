@@ -4,18 +4,23 @@
 
 **Dil / Language:** [🇹🇷 Türkçe](#turkce) · [🇬🇧 English](#english)
 
-Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazılım yöneticisi paneli. Güncel sürüm: **1.1.0**.
+Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazılım yöneticisi paneli. Güncel sürüm: **1.2.0**.
 
 ## ⬇️ Hızlı başlangıç
 
 1. [Son sürümü indirin](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest).
-2. `Pars.Sistem.Yoneticisi.Setup.1.1.0.exe` dosyasını çalıştırın ve UAC onayını verin. Kurulum eski sürümü algılar; yükseltmede kaldırıp yeniden kurar, uygulama verilerinizi korur. Kurucu `winget.exe` eksikse Microsoft.WinGet.Client üzerinden resmi kaynaktan sessizce kurar; kurulum başarısız olsa bile uygulama yarım kalmaz.
+2. `Pars.Sistem.Yoneticisi.Setup.1.2.0.exe` dosyasını çalıştırın ve UAC onayını verin. Kurulum eski sürümü algılar; yükseltmede kaldırıp yeniden kurar, uygulama verilerinizi korur. Kurucu `winget.exe` eksikse Microsoft.WinGet.Client üzerinden resmi kaynaktan sessizce kurar; kurulum başarısız olsa bile uygulama yarım kalmaz.
 3. Kurulum gerektirmeyen sürüm için `ParsSistemYoneticisi-Portable.exe` dosyasını kullanın. Portable sürümde winget eksikse **Ayarlar → Gerekli bileşenler** panelinden kurabilirsiniz.
 4. İndirilen dosyayı [indirme sayfasındaki](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) veya aşağıdaki SHA-256 özetleriyle doğrulayabilirsiniz.
 
 İmzasız dağıtım nedeniyle SmartScreen uyarısı çıkabilir; özet doğrulaması dosyanın bütünlüğünü gösterir.
 
-## 🆕 1.1.0’da yenilikler
+## 🆕 1.2.0’da yenilikler
+
+- **Profesyonel vektör ikonlar:** Arayüzdeki Unicode/emoji simgelerinin yerini Lucide React ikonları aldı; 203 Türkçe etiket tek sözlükten yönetiliyor ve ikonlar tema rengini izliyor.
+- **Genişletilmiş uygulama kütüphanesi:** Katalog 194’ten **249** uygulamaya çıktı; yeni kimlikler winget show --id ... --exact ile doğrulandı ve 34 uygulamaya vektör marka logosu eklendi.
+- **Yeni ekran görüntüleri:** Anasayfa, Güncellemeler, Kurulu Uygulamalar, Uygulama Kütüphanesi ve Sağ tık menüsü görselleri 1.2.0 arayüzünden yeniden alındı.
+- **1.1.0’dan gelenler:** winget eksikse kurucu Microsoft.WinGet.Client üzerinden resmi kaynaktan sessizce kurulum yapıyor; /S --updated sırasında ek pencere çıkmıyor.
 
 - **Kurucuya winget kurulumu eklendi:** NSIS, dosyalar kopyalandıktan sonra `winget.exe` varlığını denetler. Eksikse gömülü `install-winget.ps1` betiğini yönetici yetkisiyle ve konsol penceresi açmadan çalıştırır; Microsoft.WinGet.Client ile `Repair-WinGetPackageManager -AllUsers` uygular ve sonucu doğrular.
 - **Sessiz güncellemeyle uyumlu:** `/S --updated` sırasında ek pencere veya onay kutusu çıkmaz; kurucunun UAC onayı yeterlidir.
@@ -49,8 +54,8 @@ Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazı
 
 ## ⬇️ İndirme ve doğrulama
 
-- **Kurulum:** `Pars.Sistem.Yoneticisi.Setup.1.1.0.exe` — 83.632.376 bayt; SHA-256: `df6dab2907f93c396b5f498df093bdef68977344270eb30872e8ede6af87877d`
-- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 83.418.309 bayt; SHA-256: `1fe9b7e44a68d3b5ab2e3620e7252b21b3df85f19a3ba9a3951db3f592004c3a`
+- **Kurulum:** `Pars.Sistem.Yoneticisi.Setup.1.2.0.exe` — 85.424.621 bayt; SHA-256: `0fb6ff678a8181e1946ca046039e0f43fe020cc514529215a19b48cf9b69f923`
+- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 85.210.533 bayt; SHA-256: `94fc1f28790bac793f0c7524c9f387bc1bf91729015955ed86895451e1c5d5d1`
 
 ## 🔄 Güncelleme
 
@@ -71,7 +76,7 @@ Uygulama, güncelleme kaynağı olarak GitHub Pages üzerindeki `downloads/lates
 ## 🔗 Bağlantılar
 
 - [Depo](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
-- [1.1.0 sürümü ve indirmeler](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.1.0)
+- [1.2.0 sürümü ve indirmeler](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.2.0)
 - [Tüm sürümler](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases)
 - [Tanıtım ve indirme sitesi](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/)
 - [Blogger duyuru sayfası](https://parssistemyonetici.blogspot.com/)
@@ -92,18 +97,23 @@ Proje [MIT Lisansı](https://github.com/pars-sistem-yonetici/pars-sistem-yonetic
 
 **Language / Dil:** [🇹🇷 Türkçe](#turkce) · [🇬🇧 English](#english)
 
-A winget-based system maintenance and software management panel for Windows 10 (1809+) / Windows 11 x64. Current version: **1.1.0**.
+A winget-based system maintenance and software management panel for Windows 10 (1809+) / Windows 11 x64. Current version: **1.2.0**.
 
 ## ⬇️ Quick start
 
 1. [Download the latest release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest).
-2. Run `Pars.Sistem.Yoneticisi.Setup.1.1.0.exe` and approve UAC. The installer detects older versions; during an upgrade it removes and reinstalls them while preserving your application data. If `winget.exe` is missing, it installs it silently from the official Microsoft.WinGet.Client source; even if that step fails, the application install still completes.
+2. Run `Pars.Sistem.Yoneticisi.Setup.1.2.0.exe` and approve UAC. The installer detects older versions; during an upgrade it removes and reinstalls them while preserving your application data. If `winget.exe` is missing, it installs it silently from the official Microsoft.WinGet.Client source; even if that step fails, the application install still completes.
 3. For a no-install build, use `ParsSistemYoneticisi-Portable.exe`. If winget is missing in the portable build, install it from **Settings → Required components**.
 4. Verify the downloaded file with the checksums on the [download page](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) or below.
 
 Because the distribution is unsigned, SmartScreen may warn you; checksum verification confirms file integrity.
 
-## 🆕 What's new in 1.1.0
+## 🆕 What's new in 1.2.0
+
+- **Professional vector icons:** Unicode/emoji glyphs were replaced with Lucide React icons; 203 Turkish labels are managed from a single dictionary and icons follow the theme color.
+- **Expanded application library:** The catalog grew from 194 to **249** apps; new IDs were verified with winget show --id ... --exact and 34 apps received vector brand logos.
+- **New screenshots:** Home, Updates, Installed Applications, Application Library and context-menu images were retaken from the 1.2.0 interface.
+- **Carried over from 1.1.0:** if winget is missing, the installer silently installs it from the official Microsoft.WinGet.Client source; /S --updated shows no extra window.
 
 - **winget setup added to the installer:** after copying files, NSIS checks for `winget.exe`. If it is missing, it runs the embedded `install-winget.ps1` with administrator rights and no console window, applies `Repair-WinGetPackageManager -AllUsers` through Microsoft.WinGet.Client, and verifies the result.
 - **Silent-update compatible:** during `/S --updated`, no extra window or confirmation dialog appears; the installer's UAC prompt is sufficient.
@@ -137,8 +147,8 @@ Because the distribution is unsigned, SmartScreen may warn you; checksum verific
 
 ## ⬇️ Download and verification
 
-- **Installer:** `Pars.Sistem.Yoneticisi.Setup.1.1.0.exe` — 83,632,376 bytes; SHA-256: `df6dab2907f93c396b5f498df093bdef68977344270eb30872e8ede6af87877d`
-- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 83,418,309 bytes; SHA-256: `1fe9b7e44a68d3b5ab2e3620e7252b21b3df85f19a3ba9a3951db3f592004c3a`
+- **Installer:** `Pars.Sistem.Yoneticisi.Setup.1.2.0.exe` — 85,424,621 bytes; SHA-256: `0fb6ff678a8181e1946ca046039e0f43fe020cc514529215a19b48cf9b69f923`
+- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 85,210,533 bytes; SHA-256: `94fc1f28790bac793f0c7524c9f387bc1bf91729015955ed86895451e1c5d5d1`
 
 ## 🔄 Updates
 
@@ -159,7 +169,7 @@ The app uses `downloads/latest.json` on GitHub Pages as its update source. When 
 ## 🔗 Links
 
 - [Repository](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
-- [1.1.0 release and downloads](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.1.0)
+- [1.2.0 release and downloads](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.2.0)
 - [All releases](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases)
 - [Website and download portal](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/)
 - [Blogger announcement page](https://parssistemyonetici.blogspot.com/)
