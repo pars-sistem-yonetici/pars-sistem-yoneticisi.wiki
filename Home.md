@@ -1,8 +1,12 @@
-# Pars Sistem Yöneticisi — Kullanım Kılavuzu
+<a id="turkce"></a>
+
+# 🇹🇷 Pars Sistem Yöneticisi — Kullanım Kılavuzu
+
+**Dil / Language:** [🇹🇷 Türkçe](#turkce) · [🇬🇧 English](#english)
 
 Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazılım yöneticisi paneli. Güncel sürüm: **1.1.0**.
 
-## Hızlı başlangıç
+## ⬇️ Hızlı başlangıç
 
 1. [Son sürümü indirin](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest).
 2. `Pars.Sistem.Yoneticisi.Setup.1.1.0.exe` dosyasını çalıştırın ve UAC onayını verin. Kurulum eski sürümü algılar; yükseltmede kaldırıp yeniden kurar, uygulama verilerinizi korur. Kurucu `winget.exe` eksikse Microsoft.WinGet.Client üzerinden resmi kaynaktan sessizce kurar; kurulum başarısız olsa bile uygulama yarım kalmaz.
@@ -11,7 +15,7 @@ Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazı
 
 İmzasız dağıtım nedeniyle SmartScreen uyarısı çıkabilir; özet doğrulaması dosyanın bütünlüğünü gösterir.
 
-## 1.1.0’da yenilikler
+## 🆕 1.1.0’da yenilikler
 
 - **Kurucuya winget kurulumu eklendi:** NSIS, dosyalar kopyalandıktan sonra `winget.exe` varlığını denetler. Eksikse gömülü `install-winget.ps1` betiğini yönetici yetkisiyle ve konsol penceresi açmadan çalıştırır; Microsoft.WinGet.Client ile `Repair-WinGetPackageManager -AllUsers` uygular ve sonucu doğrular.
 - **Sessiz güncellemeyle uyumlu:** `/S --updated` sırasında ek pencere veya onay kutusu çıkmaz; kurucunun UAC onayı yeterlidir.
@@ -19,7 +23,7 @@ Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazı
 - **1.0.9 / 1.0.8’den gelenler:** Sürüm etiketleri tüm kanallarda aynıdır; indirme bağlantıları doğrudan GitHub Releases adreslerini kullanır; Uygulama Kütüphanesi kartları kategori başlıklarıyla gruplanır, kurulum hata bildirimi ve disk alanı kontrolü etkindir.
 - **Güvenlik modeli korundu:** Yönetici izni, açık onay, zorunlu yedek, salt-okunur tarama varsayılanı ve korumalı kayıt/klasör kuralları değişmedi.
 
-## Ne yapabilir?
+## 🧩 Ne yapabilir?
 
 | Alan | Açıklama |
 | --- | --- |
@@ -33,7 +37,7 @@ Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazı
 | **Dosya Tarayıcı / Disk Analizi** | Yinelenen, büyük ve boş dosyalar; salt okunur alan analizi. |
 | **Başlangıç, Hizmetler, Ağ, Gizlilik** | Gelişmiş denetim; değişikliklerde onay ve yedek. |
 
-## Güvenlik yaklaşımı
+## 🔐 Güvenlik yaklaşımı
 
 - Uygulama yönetici olarak çalışır; yıkıcı işlemlerde açık onay istenir.
 - Kayıt defteri taraması varsayılan olarak salt okunurdur. `UserChoice`, COM/CLSID, hizmetler, SharedDLLs, yazı tipleri ve ODBC otomatik silinmez.
@@ -43,16 +47,16 @@ Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazı
 - Dış bağlantılar yalnızca onaylı HTTPS adreslerinde açılır.
 - Kurumsal sessiz bileşen kurulum varsayılan olarak açılmadıkça paket yöneticileri için açık onay istenir.
 
-## İndirme ve doğrulama
+## ⬇️ İndirme ve doğrulama
 
 - **Kurulum:** `Pars.Sistem.Yoneticisi.Setup.1.1.0.exe` — 83.632.376 bayt; SHA-256: `df6dab2907f93c396b5f498df093bdef68977344270eb30872e8ede6af87877d`
 - **Portable:** `ParsSistemYoneticisi-Portable.exe` — 83.418.309 bayt; SHA-256: `1fe9b7e44a68d3b5ab2e3620e7252b21b3df85f19a3ba9a3951db3f592004c3a`
 
-## Güncelleme
+## 🔄 Güncelleme
 
 Uygulama, güncelleme kaynağı olarak GitHub Pages üzerindeki `downloads/latest.json` dosyasını kullanır. Yeni sürüm bildirimi geldiğinde indirme ve kurulum yalnızca sizin onayınızla başlar. Ayarlar → **Uygulama güncelleyici** ile kontrolü istediğiniz zaman tetikleyebilirsiniz. İndirilen dosya SHA-512 ile doğrulanır; yalnızca daha yeni bir sürüm varsa güncelleme önerilir.
 
-## Sık sorulan sorular
+## ❓ Sık sorulan sorular
 
 **İki pencere açılıyor mu?** Hayır. Tek örnek modu ikinci başlatmayı algılar ve mevcut pencereyi öne getirir.
 
@@ -64,7 +68,7 @@ Uygulama, güncelleme kaynağı olarak GitHub Pages üzerindeki `downloads/lates
 
 **Hangi paket yöneticileri desteklenir?** winget, Chocolatey, npm ve Scoop. Chocolatey, npm ve Scoop taramaları yalnızca ilgili araç kuruluysa seçilebilir. PowerShell 5.1 otomatik kurulamaz; Windows güncellemelerini kullanmanız gerekir.
 
-## Bağlantılar
+## 🔗 Bağlantılar
 
 - [Depo](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
 - [1.1.0 sürümü ve indirmeler](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.1.0)
@@ -73,8 +77,96 @@ Uygulama, güncelleme kaynağı olarak GitHub Pages üzerindeki `downloads/lates
 - [Blogger duyuru sayfası](https://parssistemyonetici.blogspot.com/)
 - [Güvenlik ve kaynak kodu](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/tree/main/src)
 
-## Destek ve lisans
+## ☕ Destek ve lisans
 
 Gönüllü destek için [Buy me a coffee](https://buymeacoffee.com/parssistemyonetici) bağlantısını kullanabilirsiniz. Tüm temel özellikler ücretsizdir.
 
 Proje [MIT Lisansı](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/blob/main/LICENSE) ile dağıtılır. Telif hakkı: Copyright (c) 2026 Pars Sistem Yöneticisi. Üçüncü taraf bileşenler kendi lisanslarına tabidir.
+
+
+---
+
+<a id="english"></a>
+
+# 🇬🇧 Pars Sistem Yöneticisi — User Guide (English)
+
+**Language / Dil:** [🇹🇷 Türkçe](#turkce) · [🇬🇧 English](#english)
+
+A winget-based system maintenance and software management panel for Windows 10 (1809+) / Windows 11 x64. Current version: **1.1.0**.
+
+## ⬇️ Quick start
+
+1. [Download the latest release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest).
+2. Run `Pars.Sistem.Yoneticisi.Setup.1.1.0.exe` and approve UAC. The installer detects older versions; during an upgrade it removes and reinstalls them while preserving your application data. If `winget.exe` is missing, it installs it silently from the official Microsoft.WinGet.Client source; even if that step fails, the application install still completes.
+3. For a no-install build, use `ParsSistemYoneticisi-Portable.exe`. If winget is missing in the portable build, install it from **Settings → Required components**.
+4. Verify the downloaded file with the checksums on the [download page](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) or below.
+
+Because the distribution is unsigned, SmartScreen may warn you; checksum verification confirms file integrity.
+
+## 🆕 What's new in 1.1.0
+
+- **winget setup added to the installer:** after copying files, NSIS checks for `winget.exe`. If it is missing, it runs the embedded `install-winget.ps1` with administrator rights and no console window, applies `Repair-WinGetPackageManager -AllUsers` through Microsoft.WinGet.Client, and verifies the result.
+- **Silent-update compatible:** during `/S --updated`, no extra window or confirmation dialog appears; the installer's UAC prompt is sufficient.
+- **Fault tolerance:** if winget cannot be installed, the application installation completes, a warning is written to the NSIS log, and the operation can be retried from **Required components**.
+- **Upgrading from 1.0.9 / 1.0.8:** version labels are identical across all channels; download links point directly to GitHub Releases; Application Library cards are grouped by category headings; installation error reporting and free-space checks are active.
+- **Security model unchanged:** administrator permission, explicit confirmation, mandatory backups, read-only scanning by default and protected registry/folder rules are unchanged.
+
+## 🧩 What it can do
+
+| Area | Description |
+| --- | --- |
+| **Home** | CPU, RAM, free storage and disk volume names; system summary. |
+| **Installed Apps** | Lists installed software with uninstall and details. |
+| **Updates** | Read-only scanning from winget plus Chocolatey, npm and Scoop; icons and current-version badge. |
+| **Application Library** | Recommended software grouped by category; select and install in bulk. |
+| **Disk Cleanup** | Safe cache folders with protection and explicit approval. |
+| **Registry** | Read-only scanning; limited fixes with a mandatory `.reg` backup. |
+| **Backup / Restore** | Package-list backup with `winget export` and selective restore. |
+| **File Scanner / Disk Analysis** | Duplicate, large and empty files; read-only space analysis. |
+| **Startup, Services, Network, Privacy** | Advanced auditing; approval and backup for changes. |
+
+## 🔐 Security approach
+
+- The app runs as administrator; destructive operations require explicit approval.
+- Registry scanning is read-only by default. `UserChoice`, COM/CLSID, services, SharedDLLs, fonts and ODBC entries are never deleted automatically.
+- If a backup cannot be created, no change is made; backups are stored under `%LOCALAPPDATA%\ParsSistemYoneticisi\`.
+- Disk cleanup never targets `WinSxS`, `C:\Windows\Installer`, `catroot2`, system volume information or the Recycle Bin directly.
+- Downloaded update files are verified with SHA-512; installation does not start if the checksum does not match.
+- External links open only on approved HTTPS addresses.
+- Package managers require explicit approval unless enterprise silent component installation is enabled.
+
+## ⬇️ Download and verification
+
+- **Installer:** `Pars.Sistem.Yoneticisi.Setup.1.1.0.exe` — 83,632,376 bytes; SHA-256: `df6dab2907f93c396b5f498df093bdef68977344270eb30872e8ede6af87877d`
+- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 83,418,309 bytes; SHA-256: `1fe9b7e44a68d3b5ab2e3620e7252b21b3df85f19a3ba9a3951db3f592004c3a`
+
+## 🔄 Updates
+
+The app uses `downloads/latest.json` on GitHub Pages as its update source. When a new release notification arrives, downloading and installation start only with your approval. You can trigger the check any time via Settings → **App updater**. The downloaded file is verified with SHA-512; an update is offered only when a newer version is available.
+
+## ❓ Frequently asked questions
+
+**Do two windows open?** No. Single-instance mode detects the second launch and brings the existing window to the front.
+
+**Where is the tray icon?** When minimized, it goes to the system tray; double-clicking the icon or using the “Show window” shortcut restores the window.
+
+**Is my data deleted during an upgrade?** No. With `deleteAppDataOnUninstall: false`, user settings and backups are preserved.
+
+**What if winget is not installed?** The setup exe detects winget and installs it silently from Microsoft's official source if missing. If that fails, the app still installs; retry from **Settings → Required components**. In the portable build, you start the installation yourself.
+
+**Which package managers are supported?** winget, Chocolatey, npm and Scoop. Chocolatey, npm and Scoop scans are selectable only when the corresponding tool is installed. PowerShell 5.1 cannot be installed automatically; use Windows updates.
+
+## 🔗 Links
+
+- [Repository](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
+- [1.1.0 release and downloads](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.1.0)
+- [All releases](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases)
+- [Website and download portal](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/)
+- [Blogger announcement page](https://parssistemyonetici.blogspot.com/)
+- [Security and source code](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/tree/main/src)
+
+## ☕ Support and license
+
+You can use the [Buy me a coffee](https://buymeacoffee.com/parssistemyonetici) link for voluntary support. All core features are free.
+
+The project is distributed under the [MIT License](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/blob/main/LICENSE). Copyright: Copyright (c) 2026 Pars Sistem Yöneticisi. Third-party components are subject to their own licenses.
