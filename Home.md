@@ -54,8 +54,8 @@ Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazı
 
 ## ⬇️ İndirme ve doğrulama
 
-- **Kurulum:** `Pars.Sistem.Yoneticisi.Setup.1.2.0.exe` — 85.424.621 bayt; SHA-256: `0fb6ff678a8181e1946ca046039e0f43fe020cc514529215a19b48cf9b69f923`
-- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 85.210.533 bayt; SHA-256: `94fc1f28790bac793f0c7524c9f387bc1bf91729015955ed86895451e1c5d5d1`
+- **Kurulum:** `Pars.Sistem.Yoneticisi.Setup.1.2.0.exe` — 85.424.937 bayt; SHA-256: `1f6a56de4aaa0f99960f476a53ff896f0df870c36c9b44e5a87bc59c04534d3b`
+- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 85.210.851 bayt; SHA-256: `e2479641d8d7dca1d0b54a27ee6c457c5336aaf88216c3a0008aa3278c618ee7`
 
 ## 🔄 Güncelleme
 
@@ -147,8 +147,8 @@ Because the distribution is unsigned, SmartScreen may warn you; checksum verific
 
 ## ⬇️ Download and verification
 
-- **Installer:** `Pars.Sistem.Yoneticisi.Setup.1.2.0.exe` — 85,424,621 bytes; SHA-256: `0fb6ff678a8181e1946ca046039e0f43fe020cc514529215a19b48cf9b69f923`
-- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 85,210,533 bytes; SHA-256: `94fc1f28790bac793f0c7524c9f387bc1bf91729015955ed86895451e1c5d5d1`
+- **Installer:** `Pars.Sistem.Yoneticisi.Setup.1.2.0.exe` — 85,424,937 bytes; SHA-256: `1f6a56de4aaa0f99960f476a53ff896f0df870c36c9b44e5a87bc59c04534d3b`
+- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 85,210,851 bytes; SHA-256: `e2479641d8d7dca1d0b54a27ee6c457c5336aaf88216c3a0008aa3278c618ee7`
 
 ## 🔄 Updates
 
