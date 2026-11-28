@@ -53,7 +53,7 @@ Windows, macOS ve Linux için sistem bakım ve yazılım yöneticisi paneli. Win
 | **Anasayfa** | CPU, RAM, boş depolama ve disk birim adları; sistem özeti. |
 | **Kurulu Uygulamalar** | Yüklü yazılımları listeler, kaldırma ve detayları sunar. |
 | **Güncellemeler** | winget yanında Chocolatey, npm ve Scoop kaynaklarından da salt-okunur tarama; ikonlar ve mevcut sürüm rozeti. |
-| **Kötü Amaçlı Yazılım** | Sekiz yerel, salt-okunur motor; arama/filtre ve metin/JSON raporu. Dosya silmez, işlem sonlandırmaz, kayıt yazmaz. |
+| **Kötü Amaçlı Yazılım** | Sekiz yerel motor; arama/filtre ve metin/JSON raporu. Tarama salt okunurdur; Windows’ta seçili dosyalar açık onayla karantinaya alınabilir, geri yüklenebilir veya kalıcı silinebilir. İşlem sonlandırma ve kayıt yazma yoktur. |
 | **Uygulama Kütüphanesi** | Kategorilere göre gruplanmış önerilen yazılımlar; seçip toplu yükleme. |
 | **Disk Temizleme** | Güvenli önbellek klasörleri; koruma ve açık onay. |
 | **Kayıt Defteri** | Salt okunur tarama, zorunlu `.reg` yedeğiyle sınırlı düzeltme. |
@@ -66,6 +66,7 @@ Windows, macOS ve Linux için sistem bakım ve yazılım yöneticisi paneli. Win
 - Uygulama yönetici olarak çalışır; yıkıcı işlemlerde açık onay istenir.
 - Kayıt defteri taraması varsayılan olarak salt okunurdur. `UserChoice`, COM/CLSID, hizmetler, SharedDLLs, yazı tipleri ve ODBC otomatik silinmez.
 - Yedek alınamazsa değişiklik yapılmaz; yedekler `%LOCALAPPDATA%\ParsSistemYoneticisi\` altında tutulur.
+- Windows’ta kötü amaçlı yazılım bulguları için karantina, geri yükleme ve kalıcı silme yalnızca seçili dosyalara ve açık onayla uygulanır; korumalı sistem yolları, sembolik bağlantılar ve hariç tutulan konumlar atlanır.
 - Disk temizlemede `WinSxS`, `C:\Windows\Installer`, `catroot2`, sistem birimi bilgileri ve doğrudan Geri Dönüşüm Kutusu hedeflenmez.
 - İndirilen güncelleme dosyaları SHA-512 ile doğrulanır; özet uyuşmazsa kurulum başlamaz.
 - Dış bağlantılar yalnızca onaylı HTTPS adreslerinde açılır.
@@ -77,8 +78,8 @@ Tüm dosyalar [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-siste
 
 | Platform | Dosya | SHA-256 |
 | --- | --- | --- |
-| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | 4473797bfd2cd53486e26b94467fb1442a870ffe555f08126c3a9eacdd7d1e9e |
-| Windows | ParsSistemYoneticisi-Portable.exe | 45dc1f318d312f02951098f806e085733a1a07906fce808956f279ec971e9751 |
+| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | 7365dd34399c912b8faddf7671a02e9f0330f090562efa596f01acf636d36195 |
+| Windows | ParsSistemYoneticisi-Portable.exe | 07d4cfffc97e53804fe45b4a86b0b909290601205a59163dd98d74f4ba77bad0 |
 | macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.dmg | 0f1bb0a96758f52ab1bee748eeee727699d8a3221a9919404dee498cdf52eb55 |
 | macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.zip | 22af969d9f76abead27bf1b45b918ea12f1fead95ab6be7a39120965e971a75e |
 | macOS x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.dmg | 027cd67d5d86956b94d3de3861de65dabda4e9a71379f4292ea17c776df114ce |
@@ -107,6 +108,8 @@ Toplu özet dosyaları: [SHA256SUMS-1.6.0.txt](https://github.com/pars-sistem-yo
 **winget kurulu değilse ne olur?** Kurulum exe’si winget’i algılar ve eksikse Microsoft’un resmi kaynağından sessizce kurar. Başarısız olursa uygulama yine kurulur; Ayarlar → Gerekli bileşenler alanından yeniden deneyebilirsiniz. Portable sürümde kurulumu siz başlatırsınız.
 
 **Hangi paket yöneticileri desteklenir?** Windows’ta winget, Chocolatey, npm ve Scoop; macOS/Linux’ta apt/dnf/pacman/flatpak/snap yalnızca salt-okunur arama ve listeleme için. Chocolatey, npm ve Scoop taramaları yalnızca ilgili araç kuruluysa seçilebilir. PowerShell 5.1 otomatik kurulamaz; Windows güncellemelerini kullanmanız gerekir.
+
+**Windows’ta kötü amaçlı yazılım dosyalarını silebilir miyim?** Evet. Bulguları seçip açık onayla karantinaya alabilir, özgün konumuna geri yükleyebilir veya kalıcı silebilirsiniz; korumalı sistem yolları atlanır.
 
 **macOS/Linux’ta yazma işlemi var mı?** Hayır. Registry, UAC, hizmet ve paket kurulumu gibi yazma sekmeleri gizlidir; tarama salt okunurdur.
 
@@ -188,7 +191,7 @@ Because the distribution is unsigned, SmartScreen may warn you; checksum verific
 | **Home** | CPU, RAM, free storage and disk volume names; system summary. |
 | **Installed Apps** | Lists installed software with uninstall and details. |
 | **Updates** | Read-only scanning from winget plus Chocolatey, npm and Scoop; icons and current-version badge. |
-| **Malware** | Eight local read-only engines with search/filter and text/JSON reports; no file deletion, process termination or registry writes. |
+| **Malware** | Eight local engines with search/filter and text/JSON reports. Scanning is read-only; on Windows selected files can be quarantined, restored or permanently deleted with explicit confirmation. No process termination or registry writes. |
 | **Application Library** | Recommended software grouped by category; select and install in bulk. |
 | **Disk Cleanup** | Safe cache folders with protection and explicit approval. |
 | **Registry** | Read-only scanning; limited fixes with a mandatory `.reg` backup. |
@@ -201,6 +204,7 @@ Because the distribution is unsigned, SmartScreen may warn you; checksum verific
 - The app runs as administrator; destructive operations require explicit approval.
 - Registry scanning is read-only by default. `UserChoice`, COM/CLSID, services, SharedDLLs, fonts and ODBC entries are never deleted automatically.
 - If a backup cannot be created, no change is made; backups are stored under `%LOCALAPPDATA%\ParsSistemYoneticisi\`.
+- On Windows, quarantine, restore and permanent deletion of malware findings apply only to selected files with explicit confirmation; protected system paths, symbolic links and excluded locations are skipped.
 - Disk cleanup never targets `WinSxS`, `C:\Windows\Installer`, `catroot2`, system volume information or the Recycle Bin directly.
 - Downloaded update files are verified with SHA-512; installation does not start if the checksum does not match.
 - External links open only on approved HTTPS addresses.
@@ -212,8 +216,8 @@ All files are on the [1.6.0 release](https://github.com/pars-sistem-yonetici/par
 
 | Platform | File | SHA-256 |
 | --- | --- | --- |
-| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | 4473797bfd2cd53486e26b94467fb1442a870ffe555f08126c3a9eacdd7d1e9e |
-| Windows | ParsSistemYoneticisi-Portable.exe | 45dc1f318d312f02951098f806e085733a1a07906fce808956f279ec971e9751 |
+| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | 7365dd34399c912b8faddf7671a02e9f0330f090562efa596f01acf636d36195 |
+| Windows | ParsSistemYoneticisi-Portable.exe | 07d4cfffc97e53804fe45b4a86b0b909290601205a59163dd98d74f4ba77bad0 |
 | macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.dmg | 0f1bb0a96758f52ab1bee748eeee727699d8a3221a9919404dee498cdf52eb55 |
 | macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.zip | 22af969d9f76abead27bf1b45b918ea12f1fead95ab6be7a39120965e971a75e |
 | macOS x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.dmg | 027cd67d5d86956b94d3de3861de65dabda4e9a71379f4292ea17c776df114ce |
@@ -242,6 +246,8 @@ Aggregate checksums: [SHA256SUMS-1.6.0.txt](https://github.com/pars-sistem-yonet
 **What if winget is not installed?** The setup exe detects winget and installs it silently from Microsoft’s official source if missing. If that fails, the app still installs; retry from Settings → Required components. In the portable build, you start the installation yourself.
 
 **Which package managers are supported?** On Windows, winget, Chocolatey, npm and Scoop. On macOS/Linux, apt/dnf/pacman/flatpak/snap are read-only search and listing tools only. Chocolatey, npm and Scoop scans are selectable only when the corresponding tool is installed. PowerShell 5.1 cannot be installed automatically; use Windows updates.
+
+**Can I delete malware files on Windows?** Yes. You can select findings and, with explicit confirmation, quarantine, restore to their original location, or permanently delete them; protected system paths are skipped.
 
 **Are there write actions on macOS/Linux?** No. Registry, UAC, service and package-install tabs are hidden; scanning is read-only.
 
