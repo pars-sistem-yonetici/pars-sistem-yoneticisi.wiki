@@ -4,18 +4,26 @@
 
 **Dil / Language:** [🇹🇷 Türkçe](#turkce) · [🇬🇧 English](#english)
 
-Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazılım yöneticisi paneli. Güncel sürüm: **1.4.0**.
+Windows, macOS ve Linux için sistem bakım ve yazılım yöneticisi paneli. Windows’ta winget tabanlı yazma özellikleri; macOS ve Linux’ta salt-okunur çekirdek. Güncel birleşik sürüm: **1.6.0** (GitHub Latest).
+
+## 🆕 1.6.0 birleşik sürümü
+
+- **Tek release, üç platform:** Windows kurulum/portable .exe, macOS arm64/x64 .dmg + .zip ve Linux x64 AppImage + .deb dosyaları [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0) altında toplandı. Bu release GitHub **Latest**’tir; 1.4.0 ve macOS 1.5.0 release’leri geçmiş olarak korunur.
+- **İç sürüm notu:** Windows dosyaları 1.4.0, macOS dosyaları 1.5.0, Linux dosyaları 1.6.0 kaynak derlemeleridir; 1.6.0 birleşik dağıtım etiketidir.
+- **Doğrulama:** SHA256SUMS-1.6.0.txt, SHA256SUMS-Linux.txt ve INDIRME_LINKLERI.md asset’leri tüm paketleri listeler.
 
 ## ⬇️ Hızlı başlangıç
 
-1. [Son sürümü indirin](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest).
-2. `Pars.Sistem.Yoneticisi.Setup.1.4.0.exe` dosyasını çalıştırın ve UAC onayını verin. Kurulum eski sürümü algılar; yükseltmede kaldırıp yeniden kurar, uygulama verilerinizi korur. Kurucu `winget.exe` eksikse Microsoft.WinGet.Client üzerinden resmi kaynaktan sessizce kurar; kurulum başarısız olsa bile uygulama yarım kalmaz.
-3. Kurulum gerektirmeyen sürüm için `ParsSistemYoneticisi-Portable.exe` dosyasını kullanın. Portable sürümde winget eksikse **Ayarlar → Gerekli bileşenler** panelinden kurabilirsiniz.
-4. İndirilen dosyayı [indirme sayfasındaki](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) veya aşağıdaki SHA-256 özetleriyle doğrulayabilirsiniz.
+1. [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0) sayfasından işletim sisteminize uygun dosyayı indirin.
+2. **Windows:** Pars.Sistem.Yoneticisi.Setup.1.6.0.exe dosyasını çalıştırın ve UAC onayını verin. Kurulum eski sürümü algılar; yükseltmede kaldırıp yeniden kurar, uygulama verilerinizi korur. winget.exe eksikse Microsoft.WinGet.Client üzerinden resmi kaynaktan sessizce kurulur.
+3. **macOS:** arm64 veya x64 için .dmg/.zip indirin; DMG’yi Sürükle & Bırak ile kurun. İmzasız paket nedeniyle Gatekeeper uyarısı normaldir; Ayarlar → Gizlilik ve Güvenlik yolundan onaylayın.
+4. **Linux:** x64.AppImage dosyasını çalıştırılabilir yapıp açın veya .deb dosyasını sudo apt install ./Pars.Sistem.Yoneticisi-1.6.0-x64.deb ile kurun. apt/dnf/pacman/flatpak/snap yalnızca salt-okunur arama/listeleme içindir; kurulum, güncelleme ve kaldırma yazma eylemleri yoktur.
+5. Kurulum gerektirmeyen Windows sürümü için ParsSistemYoneticisi-Portable.exe dosyasını kullanın. Portable sürümde winget eksikse Ayarlar → Gerekli bileşenler panelinden kurabilirsiniz.
+6. İndirilen dosyayı [indirme sayfasındaki](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) veya aşağıdaki SHA-256 özetleriyle doğrulayın.
 
 İmzasız dağıtım nedeniyle SmartScreen uyarısı çıkabilir; özet doğrulaması dosyanın bütünlüğünü gösterir.
 
-## 🆕 1.4.0’da yenilikler
+## 🆕 1.4.0’dan gelenler (geçmiş sürüm)
 
 - **Sekiz salt-okunur güvenlik motoru:** signatures, heuristics, scripts, integrity, persistence, defender, hosts ve browser. Her motor ayrı izlenir ve iptal edilebilir; scanned alanı gerçek incelenen nesne sayısını gösterir.
 - **Bulgu raporu:** Arama, motor/ciddiyet filtreleri, metin ve JSON dışa aktarma; bulgu başlıkları ve ayrıntıları İngilizcede çevrilir.
@@ -65,31 +73,54 @@ Windows 10 (1809+) / Windows 11 x64 için winget tabanlı sistem bakım ve yazı
 
 ## ⬇️ İndirme ve doğrulama
 
-- **Kurulum:** `Pars.Sistem.Yoneticisi.Setup.1.4.0.exe` — 85.463.607 bayt; SHA-256: `59981085f2d3ad08b1ab516004300a27108a668073470b43ad5c1fd3c9ab445a`
-- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 85.249.524 bayt; SHA-256: `b8a30016cccd35a68929493ea68a5354c75fb309804fb5d92929c1feeeef4cc7`
+Tüm dosyalar [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0) sayfasındadır:
+
+| Platform | Dosya | SHA-256 |
+| --- | --- | --- |
+| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | 59981085f2d3ad08b1ab516004300a27108a668073470b43ad5c1fd3c9ab445a |
+| Windows | ParsSistemYoneticisi-Portable.exe | b8a30016cccd35a68929493ea68a5354c75fb309804fb5d92929c1feeeef4cc7 |
+| macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.dmg | 0f1bb0a96758f52ab1bee748eeee727699d8a3221a9919404dee498cdf52eb55 |
+| macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.zip | 22af969d9f76abead27bf1b45b918ea12f1fead95ab6be7a39120965e971a75e |
+| macOS x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.dmg | 027cd67d5d86956b94d3de3861de65dabda4e9a71379f4292ea17c776df114ce |
+| macOS x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.zip | 4b0421d42a6bf9fe13fa6841f42cee2f6c557a90787d1809e69a0c0b8f07f90e |
+| Linux x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.AppImage | f0ddffe55e88b353186beeb3cffa49061955faa26990a798f2972b1fef6bc143 |
+| Linux x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.deb | 354f83b5e824d01b77a521aad4ae78309d4be8e4a4360a64bf86a74a60aaaffb |
+
+Toplu özet dosyaları: [SHA256SUMS-1.6.0.txt](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/download/1.6.0/SHA256SUMS-1.6.0.txt) (Windows + macOS), [SHA256SUMS-Linux.txt](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/download/1.6.0/SHA256SUMS-Linux.txt) (Linux) ve [INDIRME_LINKLERI.md](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/download/1.6.0/INDIRME_LINKLERI.md) (boyut, SHA-256, SHA-512 ve bağlantılar).
+
+**Platform güvenliği:** macOS ve Linux çekirdeği salt-okunurdur; registry/UAC/hizmet yazma sekmeleri gizlidir. defender motoru yalnızca Windows’ta bulunur. Linux’ta apt/dnf/pacman/flatpak/snap kurulum, güncelleme ve kaldırma için kullanılmaz; self-update macOS ve Linux’ta kapalıdır.
 
 ## 🔄 Güncelleme
 
-Uygulama, güncelleme kaynağı olarak GitHub Pages üzerindeki `downloads/latest.json` dosyasını kullanır. 1.4.0 ile kurulum tamamlandığında uygulama otomatik yeniden açılır. Yeni sürüm bildirimi geldiğinde indirme ve kurulum yalnızca sizin onayınızla başlar. Ayarlar → **Uygulama güncelleyici** ile kontrolü istediğiniz zaman tetikleyebilirsiniz. İndirilen dosya SHA-512 ile doğrulanır; yalnızca daha yeni bir sürüm varsa güncelleme önerilir.
+- **Windows:** Uygulama, güncelleme kaynağı olarak GitHub Pages üzerindeki downloads/latest.json dosyasını kullanır. Yeni sürüm bildirimi geldiğinde indirme ve kurulum yalnızca sizin onayınızla başlar; indirilen dosya SHA-512 ile doğrulanır. Kurulum tamamlandığında uygulama otomatik yeniden açılır. Ayarlar → Uygulama güncelleyici ile kontrolü istediğiniz zaman tetikleyebilirsiniz.
+- **macOS ve Linux:** Self-update kapalıdır. Yeni sürümü [indirme sayfasından](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) veya [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0) sayfasından elle alın.
+- **Not:** Windows paketlerinin dosya iç sürümü 1.4.0, release etiketi 1.6.0 olduğundan güncelleyici aynı paketi yeniden önerebilir; bu beklenen bir durumdur.
 
 ## ❓ Sık sorulan sorular
 
 **İki pencere açılıyor mu?** Hayır. Tek örnek modu ikinci başlatmayı algılar ve mevcut pencereyi öne getirir.
 
-**Tepsi simgesi nerede?** Küçültüldüğünde sistem tepsisine iner; simgeye çift tıklamak veya “Pencereyi göster” kısayolu pencereyi geri getirir.
+**Tepsi simgesi nerede?** Küçültüldüğünde sistem tepsisine iner; simgeye çift tıklamak veya Pencereyi göster kısayolu pencereyi geri getirir.
 
-**Verilerim yükseltmede silinir mi?** Hayır. `deleteAppDataOnUninstall: false` ayarıyla kullanıcı ayarları ve yedekler korunur.
+**Verilerim yükseltmede silinir mi?** Hayır. deleteAppDataOnUninstall: false ayarıyla kullanıcı ayarları ve yedekler korunur.
 
-**winget kurulu değilse ne olur?** Kurulum exe’si winget’i algılar ve eksikse Microsoft’un resmi kaynağından sessizce kurar. Başarısız olursa uygulama yine kurulur; **Ayarlar → Gerekli bileşenler** alanından yeniden deneyebilirsiniz. Portable sürümde kurulumu siz başlatırsınız.
+**winget kurulu değilse ne olur?** Kurulum exe’si winget’i algılar ve eksikse Microsoft’un resmi kaynağından sessizce kurar. Başarısız olursa uygulama yine kurulur; Ayarlar → Gerekli bileşenler alanından yeniden deneyebilirsiniz. Portable sürümde kurulumu siz başlatırsınız.
 
-**Hangi paket yöneticileri desteklenir?** winget, Chocolatey, npm ve Scoop. Chocolatey, npm ve Scoop taramaları yalnızca ilgili araç kuruluysa seçilebilir. PowerShell 5.1 otomatik kurulamaz; Windows güncellemelerini kullanmanız gerekir.
+**Hangi paket yöneticileri desteklenir?** Windows’ta winget, Chocolatey, npm ve Scoop; macOS/Linux’ta apt/dnf/pacman/flatpak/snap yalnızca salt-okunur arama ve listeleme için. Chocolatey, npm ve Scoop taramaları yalnızca ilgili araç kuruluysa seçilebilir. PowerShell 5.1 otomatik kurulamaz; Windows güncellemelerini kullanmanız gerekir.
+
+**macOS/Linux’ta yazma işlemi var mı?** Hayır. Registry, UAC, hizmet ve paket kurulumu gibi yazma sekmeleri gizlidir; tarama salt okunurdur.
+
+**İç sürüm neden 1.4.0 / 1.5.0 görünüyor?** 1.6.0 üç platformu tek release altında toplayan dağıtım etiketidir; Windows dosyaları 1.4.0, macOS dosyaları 1.5.0, Linux dosyaları 1.6.0 kaynak sürümlerinden derlenmiştir.
 
 ## 🔗 Bağlantılar
 
 - [Depo](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
-- [1.4.0 sürümü ve indirmeler](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.4.0)
+- [1.6.0 birleşik sürümü (Latest)](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0)
+- [Windows 1.4.0 geçmiş sürümü](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.4.0)
+- [macOS 1.5.0 geçmiş sürümü](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/macos-experimental-1_5_0)
 - [Tüm sürümler](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases)
-- [Tanıtım ve indirme sitesi](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/)
+- [İndirme sayfası](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html)
+- [Tanıtım sitesi](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/)
 - [Blogger duyuru sayfası](https://parssistemyonetici.blogspot.com/)
 - [Güvenlik ve kaynak kodu](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/tree/main/src)
 
@@ -108,18 +139,26 @@ Proje [MIT Lisansı](https://github.com/pars-sistem-yonetici/pars-sistem-yonetic
 
 **Language / Dil:** [🇹🇷 Türkçe](#turkce) · [🇬🇧 English](#english)
 
-A winget-based system maintenance and software management panel for Windows 10 (1809+) / Windows 11 x64. Current version: **1.4.0**.
+A system maintenance and software management panel for Windows, macOS and Linux. On Windows it includes winget-based write features; macOS and Linux use a read-only core. Current unified release: **1.6.0** (GitHub Latest).
+
+## 🆕 1.6.0 unified release
+
+- **One release, three platforms:** Windows installer/portable .exe, macOS arm64/x64 .dmg + .zip and Linux x64 AppImage + .deb are collected in the [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0), which is GitHub **Latest**. The 1.4.0 and macOS 1.5.0 releases remain in history.
+- **Internal versions:** Windows files are built from 1.4.0, macOS from 1.5.0 and Linux from 1.6.0 sources; 1.6.0 is the unified distribution label.
+- **Verification:** SHA256SUMS-1.6.0.txt, SHA256SUMS-Linux.txt and INDIRME_LINKLERI.md list every package.
 
 ## ⬇️ Quick start
 
-1. [Download the latest release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest).
-2. Run `Pars.Sistem.Yoneticisi.Setup.1.4.0.exe` and approve UAC. The installer detects older versions; during an upgrade it removes and reinstalls them while preserving your application data. If `winget.exe` is missing, it installs it silently from the official Microsoft.WinGet.Client source; even if that step fails, the application install still completes.
-3. For a no-install build, use `ParsSistemYoneticisi-Portable.exe`. If winget is missing in the portable build, install it from **Settings → Required components**.
-4. Verify the downloaded file with the checksums on the [download page](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) or below.
+1. Download the file for your operating system from the [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0) page.
+2. **Windows:** run Pars.Sistem.Yoneticisi.Setup.1.6.0.exe and approve UAC. The installer detects older versions, preserves your data and silently installs winget.exe from the official Microsoft.WinGet.Client source when it is missing.
+3. **macOS:** download .dmg or .zip for arm64 or x64; install the DMG with drag and drop. The Gatekeeper warning is expected for an unsigned package; approve it in Settings → Privacy & Security.
+4. **Linux:** make x64.AppImage executable and run it, or install the .deb with sudo apt install ./Pars.Sistem.Yoneticisi-1.6.0-x64.deb. apt/dnf/pacman/flatpak/snap are read-only search/listing tools; install, update and remove write actions are unavailable.
+5. For a no-install Windows build, use ParsSistemYoneticisi-Portable.exe. If winget is missing there, install it from Settings → Required components.
+6. Verify the download with the checksums on the [download page](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) or below.
 
 Because the distribution is unsigned, SmartScreen may warn you; checksum verification confirms file integrity.
 
-## 🆕 What's new in 1.4.0
+## 🆕 Highlights from 1.4.0 (previous release)
 
 - **Eight read-only security engines:** signatures, heuristics, scripts, integrity, persistence, defender, hosts and browser. Each engine has its own progress/cancel control; scanned reports real inspected object counts.
 - **Usable findings report:** Search, engine/severity filters, text and JSON export; finding titles and details are translated in English.
@@ -169,31 +208,54 @@ Because the distribution is unsigned, SmartScreen may warn you; checksum verific
 
 ## ⬇️ Download and verification
 
-- **Installer:** `Pars.Sistem.Yoneticisi.Setup.1.4.0.exe` — 85,463,607 bytes; SHA-256: `59981085f2d3ad08b1ab516004300a27108a668073470b43ad5c1fd3c9ab445a`
-- **Portable:** `ParsSistemYoneticisi-Portable.exe` — 85,249,524 bytes; SHA-256: `b8a30016cccd35a68929493ea68a5354c75fb309804fb5d92929c1feeeef4cc7`
+All files are on the [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0) page:
+
+| Platform | File | SHA-256 |
+| --- | --- | --- |
+| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | 59981085f2d3ad08b1ab516004300a27108a668073470b43ad5c1fd3c9ab445a |
+| Windows | ParsSistemYoneticisi-Portable.exe | b8a30016cccd35a68929493ea68a5354c75fb309804fb5d92929c1feeeef4cc7 |
+| macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.dmg | 0f1bb0a96758f52ab1bee748eeee727699d8a3221a9919404dee498cdf52eb55 |
+| macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.zip | 22af969d9f76abead27bf1b45b918ea12f1fead95ab6be7a39120965e971a75e |
+| macOS x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.dmg | 027cd67d5d86956b94d3de3861de65dabda4e9a71379f4292ea17c776df114ce |
+| macOS x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.zip | 4b0421d42a6bf9fe13fa6841f42cee2f6c557a90787d1809e69a0c0b8f07f90e |
+| Linux x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.AppImage | f0ddffe55e88b353186beeb3cffa49061955faa26990a798f2972b1fef6bc143 |
+| Linux x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.deb | 354f83b5e824d01b77a521aad4ae78309d4be8e4a4360a64bf86a74a60aaaffb |
+
+Aggregate checksums: [SHA256SUMS-1.6.0.txt](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/download/1.6.0/SHA256SUMS-1.6.0.txt) (Windows + macOS), [SHA256SUMS-Linux.txt](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/download/1.6.0/SHA256SUMS-Linux.txt) (Linux) and [INDIRME_LINKLERI.md](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/download/1.6.0/INDIRME_LINKLERI.md) (sizes, SHA-256, SHA-512 and URLs).
+
+**Platform security:** the macOS and Linux cores are read-only; registry/UAC/service write tabs are hidden. The defender engine is available on Windows only. On Linux, apt/dnf/pacman/flatpak/snap are not used for install, update or remove, and self-update is disabled on macOS and Linux.
 
 ## 🔄 Updates
 
-The app uses `downloads/latest.json` on GitHub Pages as its update source. With 1.4.0 the app relaunches automatically after the installer finishes. When a new release notification arrives, downloading and installation start only with your approval. You can trigger the check any time via Settings → **App updater**. The downloaded file is verified with SHA-512; an update is offered only when a newer version is available.
+- **Windows:** the app uses downloads/latest.json on GitHub Pages as its update source. Download and installation start only with your approval and the downloaded file is verified with SHA-512. The app relaunches automatically when the installer finishes. Trigger the check any time via Settings → App updater.
+- **macOS and Linux:** self-update is disabled. Get new versions manually from the [download page](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) or the [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0) page.
+- **Note:** Windows files report internal version 1.4.0 while the release tag is 1.6.0, so the updater may offer the same package again; this is expected.
 
 ## ❓ Frequently asked questions
 
 **Do two windows open?** No. Single-instance mode detects the second launch and brings the existing window to the front.
 
-**Where is the tray icon?** When minimized, it goes to the system tray; double-clicking the icon or using the “Show window” shortcut restores the window.
+**Where is the tray icon?** When minimized, it goes to the system tray; double-clicking the icon or using the Show window shortcut restores the window.
 
-**Is my data deleted during an upgrade?** No. With `deleteAppDataOnUninstall: false`, user settings and backups are preserved.
+**Is my data deleted during an upgrade?** No. With deleteAppDataOnUninstall: false, user settings and backups are preserved.
 
-**What if winget is not installed?** The setup exe detects winget and installs it silently from Microsoft's official source if missing. If that fails, the app still installs; retry from **Settings → Required components**. In the portable build, you start the installation yourself.
+**What if winget is not installed?** The setup exe detects winget and installs it silently from Microsoft’s official source if missing. If that fails, the app still installs; retry from Settings → Required components. In the portable build, you start the installation yourself.
 
-**Which package managers are supported?** winget, Chocolatey, npm and Scoop. Chocolatey, npm and Scoop scans are selectable only when the corresponding tool is installed. PowerShell 5.1 cannot be installed automatically; use Windows updates.
+**Which package managers are supported?** On Windows, winget, Chocolatey, npm and Scoop. On macOS/Linux, apt/dnf/pacman/flatpak/snap are read-only search and listing tools only. Chocolatey, npm and Scoop scans are selectable only when the corresponding tool is installed. PowerShell 5.1 cannot be installed automatically; use Windows updates.
+
+**Are there write actions on macOS/Linux?** No. Registry, UAC, service and package-install tabs are hidden; scanning is read-only.
+
+**Why does the internal version show 1.4.0 / 1.5.0?** 1.6.0 is the unified distribution label for three platforms; Windows files come from 1.4.0, macOS from 1.5.0 and Linux from 1.6.0 sources.
 
 ## 🔗 Links
 
 - [Repository](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
-- [1.4.0 release and downloads](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.4.0)
+- [1.6.0 unified release (Latest)](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0)
+- [Windows 1.4.0 previous release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.4.0)
+- [macOS 1.5.0 previous release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/macos-experimental-1_5_0)
 - [All releases](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases)
-- [Website and download portal](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/)
+- [Download page](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html)
+- [Project website](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/)
 - [Blogger announcement page](https://parssistemyonetici.blogspot.com/)
 - [Security and source code](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/tree/main/src)
 
