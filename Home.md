@@ -9,7 +9,7 @@ Windows, macOS ve Linux için sistem bakım ve yazılım yöneticisi paneli. Win
 ## 🆕 1.6.0 birleşik sürümü
 
 - **Tek release, üç platform:** Windows kurulum/portable .exe, macOS arm64/x64 .dmg + .zip ve Linux x64 AppImage + .deb dosyaları [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0) altında toplandı. Bu release GitHub **Latest**’tir; 1.4.0 ve macOS 1.5.0 release’leri geçmiş olarak korunur.
-- **İç sürüm notu:** Windows dosyaları 1.4.0, macOS dosyaları 1.5.0, Linux dosyaları 1.6.0 kaynak derlemeleridir; 1.6.0 birleşik dağıtım etiketidir.
+- **İç sürüm notu:** Windows dosyaları 1.6.0, macOS dosyaları 1.5.0, Linux dosyaları 1.6.0 kaynak derlemeleridir; 1.6.0 birleşik dağıtım etiketidir.
 - **Doğrulama:** SHA256SUMS-1.6.0.txt, SHA256SUMS-Linux.txt ve INDIRME_LINKLERI.md asset’leri tüm paketleri listeler.
 
 ## ⬇️ Hızlı başlangıç
@@ -77,8 +77,8 @@ Tüm dosyalar [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-siste
 
 | Platform | Dosya | SHA-256 |
 | --- | --- | --- |
-| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | 59981085f2d3ad08b1ab516004300a27108a668073470b43ad5c1fd3c9ab445a |
-| Windows | ParsSistemYoneticisi-Portable.exe | b8a30016cccd35a68929493ea68a5354c75fb309804fb5d92929c1feeeef4cc7 |
+| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | 4473797bfd2cd53486e26b94467fb1442a870ffe555f08126c3a9eacdd7d1e9e |
+| Windows | ParsSistemYoneticisi-Portable.exe | 45dc1f318d312f02951098f806e085733a1a07906fce808956f279ec971e9751 |
 | macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.dmg | 0f1bb0a96758f52ab1bee748eeee727699d8a3221a9919404dee498cdf52eb55 |
 | macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.zip | 22af969d9f76abead27bf1b45b918ea12f1fead95ab6be7a39120965e971a75e |
 | macOS x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.dmg | 027cd67d5d86956b94d3de3861de65dabda4e9a71379f4292ea17c776df114ce |
@@ -94,7 +94,7 @@ Toplu özet dosyaları: [SHA256SUMS-1.6.0.txt](https://github.com/pars-sistem-yo
 
 - **Windows:** Uygulama, güncelleme kaynağı olarak GitHub Pages üzerindeki downloads/latest.json dosyasını kullanır. Yeni sürüm bildirimi geldiğinde indirme ve kurulum yalnızca sizin onayınızla başlar; indirilen dosya SHA-512 ile doğrulanır. Kurulum tamamlandığında uygulama otomatik yeniden açılır. Ayarlar → Uygulama güncelleyici ile kontrolü istediğiniz zaman tetikleyebilirsiniz.
 - **macOS ve Linux:** Self-update kapalıdır. Yeni sürümü [indirme sayfasından](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) veya [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0) sayfasından elle alın.
-- **Not:** Windows paketlerinin dosya iç sürümü 1.4.0, release etiketi 1.6.0 olduğundan güncelleyici aynı paketi yeniden önerebilir; bu beklenen bir durumdur.
+- **Not:** Windows paketlerinin dosya iç sürümü artık 1.6.0 olduğundan güncelleyici aynı paketi yeniden önermez.
 
 ## ❓ Sık sorulan sorular
 
@@ -110,7 +110,7 @@ Toplu özet dosyaları: [SHA256SUMS-1.6.0.txt](https://github.com/pars-sistem-yo
 
 **macOS/Linux’ta yazma işlemi var mı?** Hayır. Registry, UAC, hizmet ve paket kurulumu gibi yazma sekmeleri gizlidir; tarama salt okunurdur.
 
-**İç sürüm neden 1.4.0 / 1.5.0 görünüyor?** 1.6.0 üç platformu tek release altında toplayan dağıtım etiketidir; Windows dosyaları 1.4.0, macOS dosyaları 1.5.0, Linux dosyaları 1.6.0 kaynak sürümlerinden derlenmiştir.
+**İç sürüm neden 1.5.0 görünüyor?** macOS paketleri 1.5.0 kaynak sürümünden, Windows ve Linux paketleri 1.6.0 kaynak sürümünden derlenmiştir; 1.6.0 birleşik dağıtım etiketidir.
 
 ## 🔗 Bağlantılar
 
@@ -144,7 +144,7 @@ A system maintenance and software management panel for Windows, macOS and Linux.
 ## 🆕 1.6.0 unified release
 
 - **One release, three platforms:** Windows installer/portable .exe, macOS arm64/x64 .dmg + .zip and Linux x64 AppImage + .deb are collected in the [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0), which is GitHub **Latest**. The 1.4.0 and macOS 1.5.0 releases remain in history.
-- **Internal versions:** Windows files are built from 1.4.0, macOS from 1.5.0 and Linux from 1.6.0 sources; 1.6.0 is the unified distribution label.
+- **Internal versions:** Windows files are built from 1.6.0, macOS from 1.5.0 and Linux from 1.6.0 sources; 1.6.0 is the unified distribution label.
 - **Verification:** SHA256SUMS-1.6.0.txt, SHA256SUMS-Linux.txt and INDIRME_LINKLERI.md list every package.
 
 ## ⬇️ Quick start
@@ -212,8 +212,8 @@ All files are on the [1.6.0 release](https://github.com/pars-sistem-yonetici/par
 
 | Platform | File | SHA-256 |
 | --- | --- | --- |
-| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | 59981085f2d3ad08b1ab516004300a27108a668073470b43ad5c1fd3c9ab445a |
-| Windows | ParsSistemYoneticisi-Portable.exe | b8a30016cccd35a68929493ea68a5354c75fb309804fb5d92929c1feeeef4cc7 |
+| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | 4473797bfd2cd53486e26b94467fb1442a870ffe555f08126c3a9eacdd7d1e9e |
+| Windows | ParsSistemYoneticisi-Portable.exe | 45dc1f318d312f02951098f806e085733a1a07906fce808956f279ec971e9751 |
 | macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.dmg | 0f1bb0a96758f52ab1bee748eeee727699d8a3221a9919404dee498cdf52eb55 |
 | macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.zip | 22af969d9f76abead27bf1b45b918ea12f1fead95ab6be7a39120965e971a75e |
 | macOS x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.dmg | 027cd67d5d86956b94d3de3861de65dabda4e9a71379f4292ea17c776df114ce |
@@ -229,7 +229,7 @@ Aggregate checksums: [SHA256SUMS-1.6.0.txt](https://github.com/pars-sistem-yonet
 
 - **Windows:** the app uses downloads/latest.json on GitHub Pages as its update source. Download and installation start only with your approval and the downloaded file is verified with SHA-512. The app relaunches automatically when the installer finishes. Trigger the check any time via Settings → App updater.
 - **macOS and Linux:** self-update is disabled. Get new versions manually from the [download page](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) or the [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.6.0) page.
-- **Note:** Windows files report internal version 1.4.0 while the release tag is 1.6.0, so the updater may offer the same package again; this is expected.
+- **Note:** Windows files now report internal version 1.6.0, matching the release tag, so the updater does not offer the same package again.
 
 ## ❓ Frequently asked questions
 
@@ -245,7 +245,7 @@ Aggregate checksums: [SHA256SUMS-1.6.0.txt](https://github.com/pars-sistem-yonet
 
 **Are there write actions on macOS/Linux?** No. Registry, UAC, service and package-install tabs are hidden; scanning is read-only.
 
-**Why does the internal version show 1.4.0 / 1.5.0?** 1.6.0 is the unified distribution label for three platforms; Windows files come from 1.4.0, macOS from 1.5.0 and Linux from 1.6.0 sources.
+**Why does the internal version show 1.5.0?** macOS files come from 1.5.0 sources while Windows and Linux files come from 1.6.0 sources; 1.6.0 is the unified distribution label.
 
 ## 🔗 Links
 
