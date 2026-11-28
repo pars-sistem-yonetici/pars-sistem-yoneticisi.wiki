@@ -78,8 +78,8 @@ Tüm dosyalar [1.6.0 release](https://github.com/pars-sistem-yonetici/pars-siste
 
 | Platform | Dosya | SHA-256 |
 | --- | --- | --- |
-| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | 7365dd34399c912b8faddf7671a02e9f0330f090562efa596f01acf636d36195 |
-| Windows | ParsSistemYoneticisi-Portable.exe | 07d4cfffc97e53804fe45b4a86b0b909290601205a59163dd98d74f4ba77bad0 |
+| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | bbb65e11162a6e73b3a4d0e6541a5637c66c5c518b4ce7f6319c04fe72f5d15f |
+| Windows | ParsSistemYoneticisi-Portable.exe | 17b95a8891eb85e5027d095ed0ca3ca940e19f843740d4105d3e3bf83b9b9a61 |
 | macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.dmg | 0f1bb0a96758f52ab1bee748eeee727699d8a3221a9919404dee498cdf52eb55 |
 | macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.zip | 22af969d9f76abead27bf1b45b918ea12f1fead95ab6be7a39120965e971a75e |
 | macOS x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.dmg | 027cd67d5d86956b94d3de3861de65dabda4e9a71379f4292ea17c776df114ce |
@@ -216,8 +216,8 @@ All files are on the [1.6.0 release](https://github.com/pars-sistem-yonetici/par
 
 | Platform | File | SHA-256 |
 | --- | --- | --- |
-| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | 7365dd34399c912b8faddf7671a02e9f0330f090562efa596f01acf636d36195 |
-| Windows | ParsSistemYoneticisi-Portable.exe | 07d4cfffc97e53804fe45b4a86b0b909290601205a59163dd98d74f4ba77bad0 |
+| Windows | Pars.Sistem.Yoneticisi.Setup.1.6.0.exe | bbb65e11162a6e73b3a4d0e6541a5637c66c5c518b4ce7f6319c04fe72f5d15f |
+| Windows | ParsSistemYoneticisi-Portable.exe | 17b95a8891eb85e5027d095ed0ca3ca940e19f843740d4105d3e3bf83b9b9a61 |
 | macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.dmg | 0f1bb0a96758f52ab1bee748eeee727699d8a3221a9919404dee498cdf52eb55 |
 | macOS arm64 | Pars.Sistem.Yoneticisi-1.6.0-arm64.zip | 22af969d9f76abead27bf1b45b918ea12f1fead95ab6be7a39120965e971a75e |
 | macOS x64 | Pars.Sistem.Yoneticisi-1.6.0-x64.dmg | 027cd67d5d86956b94d3de3861de65dabda4e9a71379f4292ea17c776df114ce |
