@@ -8,7 +8,7 @@ Windows, macOS ve Linux için sistem bakım ve yazılım yöneticisi paneli. Win
 
 ## 🆕 2.0.3 birleşik sürümü
 
-- **Geek tarzı kaldırma:** Üretici kaldırıcısı tamamlandığında kalıntı taraması otomatik açılır; dosya veya kayıt silme yalnızca kullanıcı seçimi ve açık onayla yapılır.
+- **Üretici kaldırıcı tabanlı kalıntı temizleme:** Üretici kaldırıcısı tamamlandığında kalıntı taraması otomatik açılır; dosya veya kayıt silme yalnızca kullanıcı seçimi ve açık onayla yapılır.
 - **Bekleyen yeniden başlatmalar:** 3010/1641 ve winget yeniden başlatma kodları başarı olarak işlenir; gereken yeniden başlatmalar gerçek sistem açılışına kadar takip edilir.
 - **Güncelleme denetimi:** Sürüm veya paket bazında yok sayma ve geri ekleme, paket ayrıntıları, başarısız işlemleri yeniden deneme, toplu iptal ve tepsi güncelleme sayacı eklendi.
 - **Disk Temizleme:** Tarama sonunda temizlenebilecek toplam alan gösterilir.
@@ -145,7 +145,7 @@ A system maintenance and software management panel for Windows, macOS and Linux.
 
 ## 🆕 2.0.3 unified release
 
-- **Geek-style uninstall:** Leftover scanning opens automatically after the manufacturer uninstaller finishes; files and registry entries are deleted only after user selection and explicit confirmation.
+- **Manufacturer uninstaller-based leftover cleanup:** Leftover scanning opens automatically after the manufacturer uninstaller finishes; files and registry entries are deleted only after user selection and explicit confirmation.
 - **Pending restarts:** 3010/1641 and winget restart codes count as success; required restarts remain tracked until a real OS boot.
 - **Update controls:** Version/package-based ignore and restore, package details, retry for failed operations, cancel-all and a tray update counter were added.
 - **Disk Cleanup:** The total reclaimable space is shown after scanning.
