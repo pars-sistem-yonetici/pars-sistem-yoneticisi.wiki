@@ -1,282 +1,244 @@
 <a id="turkce"></a>
 
-# 🇹🇷 Pars Sistem Yöneticisi — Kullanım Kılavuzu
+# Pars Sistem Yöneticisi — Kullanım Kılavuzu
 
 **Dil / Language:** [🇹🇷 Türkçe](#turkce) · [🇬🇧 English](#english)
 
-Windows, macOS ve Linux için sistem bakım ve yazılım yöneticisi paneli. Windows’ta winget tabanlı yazma özellikleri; macOS ve Linux’ta salt-okunur çekirdek. Güncel birleşik sürüm: **2.0.7** (GitHub Latest).
+Windows, macOS ve Linux için sistem bakımı ve yazılım yönetimi paneli. Windows'ta winget tabanlı yazma
+özellikleri sunar; macOS ve Linux'ta salt-okunur çekirdek çalışır. Güncel sürüm: **2.0.8**.
 
-## 🆕 2.0.7 birleşik sürümü
+- [Depo](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
+- [Tüm sürümler](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases)
+- [İndirme portalı](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html)
 
-- **15 yeni özellik:** Klavye kısayolları, işlem geri alma, bildirim geçmişi, kopyalama düğmeleri, yazı tipi ölçeği, otomatik tema, sistem sağlık puanı, HTML rapor dışa aktarma, ayarları dışa/içe aktarma, zamanlanmış otomatik tarama, süreç yöneticisi, güç planı seçimi, komut satırı arayüzü, yerel API sunucusu ve çökme raporlayıcı eklendi.
-- **16 paket kaynağı:** WinGet, Scoop, Chocolatey, Homebrew, MacPorts, APT, DNF, Pacman, Flatpak, Snap, pip, uv, npm, Bun, .NET Tool ve PowerShell Gallery desteklenir. Yeni altı kaynak yalnızca arama ve güncelleme içindir; katalog listesine eklenmez.
-- **Yerel API sunucusu:** Varsayılan olarak kapalıdır ve yalnızca `127.0.0.1` üzerinde dinler; Ayarlar’dan belirteçle açılır.
-- **Komut satırı arayüzü:** `--cli` ile başsız listeleme, arama ve güncelleme denetimi yapılabilir.
-- **Çökme raporları:** Beklenmeyen hatalar kullanıcı verisi altındaki `crash-reports` klasörüne JSON olarak yazılır.
-- **Güvenlik akışı iyileştirmesi:** Geri yükleme noktası oluşturulamazsa işlem sessizce durmaz; kullanıcıya “yine de devam etmek istiyor musunuz?” onayı sorulur.
-- **Üretici kaldırıcı tabanlı kalıntı temizleme:** Üretici kaldırıcısı tamamlandığında kalıntı taraması otomatik açılır; dosya veya kayıt silme yalnızca kullanıcı seçimi ve açık onayla yapılır.
-- **Bekleyen yeniden başlatmalar:** 3010/1641 ve winget yeniden başlatma kodları başarı olarak işlenir; gereken yeniden başlatmalar gerçek sistem açılışına kadar takip edilir.
-- **Güncelleme denetimi:** Sürüm veya paket bazında yok sayma ve geri ekleme, paket ayrıntıları, başarısız işlemleri yeniden deneme, toplu iptal ve tepsi güncelleme sayacı eklendi.
-- **Disk Temizleme:** Tarama sonunda temizlenebilecek toplam alan gösterilir.
-- **297 uygulamalık kütüphane:** Patch My PC’nin yayımladığı uygulama listesi esas alınarak 48 yeni kayıt eklendi; Uygulama Kütüphanesi 249’dan 297 kayda genişletildi. Yeni winget kimliklerinin tamamı paket kaynağında doğrulandı.
-- **Üretici kaldırıcıları:** Kaldırma komutu artık renderer’dan alınmaz. Ana süreç `UninstallString` ve `QuietUninstallString` değerlerini kayıt defterinden yeniden okur; sessiz kaldırma açıksa sessiz komutu tercih eder, üretici kaldırıcısı yoksa winget yedek yolunu kullanır.
-- **Tek release, üç platform:** Windows kurulum/portable .exe, macOS arm64/x64 .dmg + .zip ve Linux x64 AppImage + .deb dosyaları [2.0.7 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/2.0.7) altında toplanır. Önceki release’ler geçmiş olarak korunur.
-- **Arayüz ve doğrulama:** Üst çubuktaki “önerilen eksik” sayacı kaldırıldı. TypeScript/Vite derlemesi, 297 kayıt için kurulum doğrulaması, kaldırma servis/IPC smoke testleri ve POSIX yazma reddi kontrolleri uygulanır.
-- **Güvenlik modeli korundu:** Yönetici onayı, açık kullanıcı onayı, zorunlu yedek ve salt-okunur POSIX çekirdeği değişmedi; macOS/Linux’ta yazma kanalları ve self-update kapalıdır.
+## ⬇️ Kurulum
 
-## ⬇️ Hızlı başlangıç
+1. [Son release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest)
+   sayfasından işletim sisteminize uygun dosyayı indirin.
+2. **Windows:** `Pars.Sistem.Yoneticisi.Setup.<sürüm>.exe` dosyasını çalıştırıp UAC onayı verin.
+   Eski sürüm algılanırsa uygulama verileri korunarak yükseltilir. winget eksikse kurucu resmi
+   Microsoft kaynağından sessizce kurar; başarısız olursa uygulama yine kurulur.
+   Kurulum gerektirmeyen sürüm için `ParsSistemYoneticisi-Portable.exe` kullanın.
+3. **macOS:** arm64 veya x64 için `.dmg` / `.zip` indirin; DMG'yi Sürükle & Bırak ile kurun.
+   Paketler imzasız olduğu için ilk açılışta Gatekeeper uyarısı çıkabilir:
+   **Sistem Ayarları → Gizlilik ve Güvenlik → Yine de aç**.
+4. **Linux:** AppImage dosyasını çalıştırılabilir yapıp (`chmod +x`) açın veya
+   `sudo apt install ./Pars.Sistem.Yoneticisi-<sürüm>-x64.deb` ile kurun.
+5. İndirdiğiniz dosyayı [indirme sayfasındaki](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html)
+   SHA-256 özetleriyle veya release içindeki `SHA256SUMS-*.txt` dosyalarıyla doğrulayın.
 
-1. [2.0.7 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/2.0.7) sayfasından işletim sisteminize uygun dosyayı indirin.
-2. **Windows:** Pars.Sistem.Yoneticisi.Setup.2.0.7.exe dosyasını çalıştırın ve UAC onayını verin. Kurulum eski sürümü algılar; yükseltmede kaldırıp yeniden kurar, uygulama verilerinizi korur. winget.exe eksikse Microsoft.WinGet.Client üzerinden resmi kaynaktan sessizce kurulur.
-3. **macOS:** arm64 veya x64 için .dmg/.zip indirin; DMG’yi Sürükle & Bırak ile kurun. İmzasız paket nedeniyle Gatekeeper uyarısı normaldir; Ayarlar → Gizlilik ve Güvenlik yolundan onaylayın.
-4. **Linux:** x64.AppImage dosyasını çalıştırılabilir yapıp açın veya .deb dosyasını sudo apt install ./Pars.Sistem.Yoneticisi-2.0.7-x64.deb ile kurun. apt/dnf/pacman/flatpak/snap yanında pip, uv, npm, Bun, .NET Tool ve PowerShell Gallery yalnızca salt-okunur arama/listeleme içindir; kurulum, güncelleme ve kaldırma yazma eylemleri yoktur.
-5. Kurulum gerektirmeyen Windows sürümü için ParsSistemYoneticisi-Portable.exe dosyasını kullanın. Portable sürümde winget eksikse Ayarlar → Gerekli bileşenler panelinden kurabilirsiniz.
-6. İndirilen dosyayı [indirme sayfasındaki](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) veya aşağıdaki SHA-256 özetleriyle doğrulayın.
+İmzasız dağıtım nedeniyle SmartScreen uyarısı görülebilir; özet doğrulaması dosya bütünlüğünü kontrol eder.
 
-İmzasız dağıtım nedeniyle SmartScreen uyarısı çıkabilir; özet doğrulaması dosyanın bütünlüğünü gösterir.
+## 🚀 İlk kullanım
 
-## 🆕 1.4.0’dan gelenler (geçmiş sürüm)
+- Uygulama Windows'ta yönetici olarak açılır; her başlatmada UAC onayı istenir.
+- Sol menü sekmeleri **Genel**, **Yazılım Yönetimi**, **Sistem Bakımı**, **Güvenlik**,
+  **Kişiselleştirme** ve **Yapılandırma** gruplarında toplanır. Ayarlar sol alt köşedeki sabit düğmededir.
+- **Ayarlar** bölümünden arayüz dilini (Türkçe, İngilizce ve Electron dil paketlerindeki 55 dil),
+  temayı (Açık Mod veya Fluent Amber), hariç tutulan klasörleri ve güncelleme kaynağını değiştirebilirsiniz.
+- Dosya, klasör veya kayıt defteri değiştiren işlemlerde onay penceresi çıkar; yedek alınamazsa işlem yapılmaz.
 
-- **Sekiz salt-okunur güvenlik motoru:** signatures, heuristics, scripts, integrity, persistence, defender, hosts ve browser. Her motor ayrı izlenir ve iptal edilebilir; scanned alanı gerçek incelenen nesne sayısını gösterir.
-- **Bulgu raporu:** Arama, motor/ciddiyet filtreleri, metin ve JSON dışa aktarma; bulgu başlıkları ve ayrıntıları İngilizcede çevrilir.
-- **Tam İngilizce denetimi:** Ana süreç mesajları, doğrulama hataları, güncelleyici iletileri ve 480 anahtarlık uygulama kataloğu İngilizceye taşındı.
-- **Renkli ikonlar:** Katalog kartlarında renkli favicon; kurulu uygulama ikonu DisplayIcon üzerinden 500 uygulamaya kadar çıkarılıyor.
-- **Güncelleme sonrası yeniden başlatma:** NSIS kurulumu tamamlandığında uygulama kendiliğinden açılır; portable sürümde otomatik yeniden başlatma yoktur.
-- **Güvenlik modeli korundu:** Yönetici izni, açık onay, zorunlu yedek, salt-okunur tarama, timeout’lar ve dışlanan yollar değişmedi.
+## 🧩 Özellikler
 
-**1.3.0’dan gelenler:**
-
-- **Uygulama ikonları tamamlandı:** 249 uygulamanın 35 mevcut ikonu denetlendi; 127 uygulamaya yeni ikon eklendi, 7 bozuk favicon düzeltildi. Kütüphane kartlarında eksik veya hatalı logo kalmadı.
-- **Doğrulanmış ikon kaynakları:** 155 uygulama Simple Icons vektör logosu (sabit sürüm `16.38.1`), 6 uygulama doğrulanmış doğrudan URL, 1 uygulama yerel SVG kullanıyor. Toplam 162 açık ikon ve 87 çalışan favicon yedeği var; tüm adresler HTTP 200 doğrulandı.
-- **Kapsamlı tarama:** Geçersiz marka slug’ı 0, bozuk doğrudan ikon 0, bozuk favicon 0. PotPlayer’ın bağlantı sıfırlayan favicon adresi çalışan bir servisle değiştirildi.
-- **Yeni ekran görüntüleri:** Anasayfa, Güncellemeler, Kurulu Uygulamalar, Uygulama Kütüphanesi ve Sağ tık menüsü görselleri 1.3.0 arayüzünden yeniden alındı.
-- **1.2.0’dan gelenler:** Vektör arayüz ikonları, 249 uygulamalık katalog ve winget eksikse resmi kaynaktan otomatik kurulum sürüyor.
-
-- **Kurucuya winget kurulumu eklendi:** NSIS, dosyalar kopyalandıktan sonra `winget.exe` varlığını denetler. Eksikse gömülü `install-winget.ps1` betiğini yönetici yetkisiyle ve konsol penceresi açmadan çalıştırır; Microsoft.WinGet.Client ile `Repair-WinGetPackageManager -AllUsers` uygular ve sonucu doğrular.
-- **Sessiz güncellemeyle uyumlu:** `/S --updated` sırasında ek pencere veya onay kutusu çıkmaz; kurucunun UAC onayı yeterlidir.
-- **Hata toleransı:** winget kurulamazsa uygulama kurulumu tamamlanır, NSIS günlüğüne uyarı yazılır ve **Gerekli bileşenler** panelinden yeniden denenebilir.
-- **1.0.9 / 1.0.8’den gelenler:** Sürüm etiketleri tüm kanallarda aynıdır; indirme bağlantıları doğrudan GitHub Releases adreslerini kullanır; Uygulama Kütüphanesi kartları kategori başlıklarıyla gruplanır, kurulum hata bildirimi ve disk alanı kontrolü etkindir.
-- **Güvenlik modeli korundu:** Yönetici izni, açık onay, zorunlu yedek, salt-okunur tarama varsayılanı ve korumalı kayıt/klasör kuralları değişmedi.
-
-## 🧩 Ne yapabilir?
-
-| Alan | Açıklama |
+| Alan | Ne yapar? |
 | --- | --- |
-| **Anasayfa** | CPU, RAM, boş depolama ve disk birim adları; sistem özeti. |
-| **Kurulu Uygulamalar** | Yüklü yazılımları listeler; üreticinin kayıt defterindeki `UninstallString` / `QuietUninstallString` komutunu ana süreçte yeniden okuyarak açık onayla kaldırır, gerekirse winget yedek yolunu kullanır ve kalıntı taraması sunar. |
-| **Güncellemeler** | winget yanında Chocolatey, npm ve Scoop kaynaklarından da salt-okunur tarama; ikonlar ve mevcut sürüm rozeti. |
-| **Kötü Amaçlı Yazılım** | Sekiz yerel motor; arama/filtre ve metin/JSON raporu. Tarama salt okunurdur; Windows’ta seçili dosyalar açık onayla karantinaya alınabilir, geri yüklenebilir veya kalıcı silinebilir. İşlem sonlandırma ve kayıt yazma yoktur. |
-| **Uygulama Kütüphanesi** | 9 kategoride **297 doğrulanmış** winget, Chocolatey, npm ve Scoop kaydı; arama, kaynak/kategori filtreleri, hazır kitler ve seçmeli toplu yükleme. |
-| **Disk Temizleme** | Güvenli önbellek klasörleri; koruma ve açık onay. |
-| **Kayıt Defteri** | Salt okunur tarama, zorunlu `.reg` yedeğiyle sınırlı düzeltme. |
-| **Yedekleme / Geri Yükleme** | `winget export` ile paket listesi yedeği, seçmeli geri yükleme. |
-| **Dosya Tarayıcı / Disk Analizi** | Yinelenen, büyük ve boş dosyalar; salt okunur alan analizi. |
-| **Başlangıç, Hizmetler, Ağ, Gizlilik** | Gelişmiş denetim; değişikliklerde onay ve yedek. |
+| **Anasayfa** | CPU, RAM, seçili sürücüde boş alan kartları ve sistem özeti. |
+| **Güncellemeler** | Birden çok paket kaynağından salt-okunur tarama; seçilenleri kendi paket yöneticisiyle güncelleme, pin yönetimi, yok sayılan güncellemeler, paket ayrıntıları, kuyruk iptali ve yeniden deneme. |
+| **Kurulu Uygulamalar** | Kayıt defterinden uygulama listesi; açık onaylı kaldırma, üretici kaldırıcısı yoksa winget yedeği, kalıntı taraması ve geri dönüşüm/kalıcı silme seçimi. |
+| **Yazılım Yedeği** | `winget export` ile paket listesi yedeği; seçmeli `winget import` geri yükleme, 1–50 yedek saklama. |
+| **Uygulama Kütüphanesi** | 9 kategoride 297 doğrulanmış uygulama kaydı; kategori/kaynak filtreleri ve toplu yükleme. |
+| **Uygulama Ara** | winget kataloğunda arama, indirme ve kurulum. |
+| **Başlangıç / Gelişmiş Başlangıç** | Windows ile açılan uygulamalar, zamanlı görevler, servisler, Winlogon/WMI kalıcılığı; yedekli aç/kapat. |
+| **Disk Temizleme** | Güvenli önbellek kategorilerini tarar; yalnızca açık onayla temizler ve her işlemi JSONL kaydına yazar. |
+| **Dosya Tarayıcı / Disk Analizi** | Yinelenen (SHA-256), büyük ve boş dosyalar; salt-okunur alan analizi. |
+| **Sistem Onarımı** | `sfc`, DISM, geri yükleme noktası, salt-okunur tanılama, Windows Update/ağ onarımı; yedek zorunlu. |
+| **Sürücüler** | Kurulu sürücüleri listeler; Windows Update Agent ile güncelleme, isteğe bağlı `dism` yedeği. |
+| **Güvenlik Duvarı** | Gelen kuralları denetler; geniş kapsam ve imzasız ikilileri işaretler; silmeden önce JSON yedeği. |
+| **Kötü Amaçlı Yazılım** | Sekiz yerel salt-okunur motor; Windows'ta seçili bulgular için karantina, geri yükleme veya kalıcı silme. Antivirüs yerine geçmez. |
+| **Kayıt Defteri** | Dokuz kapsamda salt-okunur tarama; yalnızca kanıtlanmış bozuk girdiler zorunlu `.reg` yedeği ve onayla düzeltilir. |
+| **Zamanlama** | Altı hazır plan (haftalık/günlük/aylık/özel temizlik, güncelleme denetimi, paket yedeği); "Şimdi çalıştır" ile test. |
+| **Sistem Ayarları / Profiller / DNS** | Tersine çevrilebilir ayarlar, hazır optimizasyon profilleri ve gecikme ölçümlü DNS karşılaştırma; her değişiklikte yedek. |
+| **Gizlilik / Sağ tık / Hata Ayıklama** | Gizlilik ayarları, Windows 10/11 sağ tık menüsü geçişi ve "kuruluşunuz tarafından yönetiliyor" düzeltme dosyaları. |
+| **Ayarlar** | Dil, tema, başlangıç davranışı, hariç tutulanlar, gerekli bileşenler, güncelleme, yedek klasörleri, destek ve lisans bağlantıları. |
+| **POSIX Denetimi** (macOS/Linux) | Başlangıç öğeleri, servisler, ağ bağlantıları, gizlilik ayarları, imza kontrolleri ve temizlik adayları salt-okunur raporlanır. |
 
 ## 🔐 Güvenlik yaklaşımı
 
-- Uygulama yönetici olarak çalışır; yıkıcı işlemlerde açık onay istenir.
-- Kayıt defteri taraması varsayılan olarak salt okunurdur. `UserChoice`, COM/CLSID, hizmetler, SharedDLLs, yazı tipleri ve ODBC otomatik silinmez.
-- Yedek alınamazsa değişiklik yapılmaz; yedekler `%LOCALAPPDATA%\ParsSistemYoneticisi\` altında tutulur.
-- Windows’ta kötü amaçlı yazılım bulguları için karantina, geri yükleme ve kalıcı silme yalnızca seçili dosyalara ve açık onayla uygulanır; korumalı sistem yolları, sembolik bağlantılar ve hariç tutulan konumlar atlanır.
-- Disk temizlemede `WinSxS`, `C:\Windows\Installer`, `catroot2`, sistem birimi bilgileri ve doğrudan Geri Dönüşüm Kutusu hedeflenmez.
-- İndirilen güncelleme dosyaları SHA-512 ile doğrulanır; özet uyuşmazsa kurulum başlamaz.
-- Dış bağlantılar yalnızca onaylı HTTPS adreslerinde açılır.
-- Kurumsal sessiz bileşen kurulum varsayılan olarak açılmadıkça paket yöneticileri için açık onay istenir.
-
-## ⬇️ İndirme ve doğrulama
-
-Tüm dosyalar [2.0.7 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/2.0.7) sayfasındadır:
-
-- **Windows:** `Pars.Sistem.Yoneticisi.Setup.2.0.7.exe` ve `ParsSistemYoneticisi-Portable.exe`
-- **macOS:** arm64 ve x64 için `Pars.Sistem.Yoneticisi-2.0.7-<mimari>.dmg` / `.zip`
-- **Linux:** `Pars.Sistem.Yoneticisi-2.0.7-x64.AppImage` ve `Pars.Sistem.Yoneticisi-2.0.7-x64.deb`
-
-Güncel SHA-256 değerleri için [indirme sayfasını](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html), release gövdesindeki Windows tablosunu, [SHA256SUMS-macOS.txt](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/download/2.0.7/SHA256SUMS-macOS.txt) (macOS) ve [SHA256SUMS-Linux.txt](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/download/2.0.7/SHA256SUMS-Linux.txt) (Linux) dosyalarını kullanın.
-
-**Platform güvenliği:** macOS ve Linux çekirdeği salt-okunurdur; registry/UAC/hizmet yazma sekmeleri gizlidir. defender motoru yalnızca Windows’ta bulunur. Linux’ta apt/dnf/pacman/flatpak/snap kurulum, güncelleme ve kaldırma için kullanılmaz; self-update macOS ve Linux’ta kapalıdır.
+- Yönetici onayı, açık kullanıcı onayı ve zorunlu yedek: yedek alınamazsa değişiklik yapılmaz.
+- Kayıt defteri taraması salt okunurdur; `UserChoice`, COM/CLSID, servis, SharedDLLs, yazı tipi ve ODBC
+  kayıtları otomatik değiştirilmez.
+- Disk temizleme `WinSxS`, `C:\Windows\Installer`, `catroot2`, sistem birimi bilgileri ve Geri Dönüşüm
+  Kutusu'nu doğrudan hedeflemez.
+- Arka planda indirilen güncellemeler SHA-512 ile doğrulanır; özet uyuşmazsa kurulum başlamaz.
+- Harici bağlantılar yalnızca onaylı HTTPS adreslerinde açılır.
+- macOS ve Linux'ta yazma kanalları ve self-update kapalıdır.
 
 ## 🔄 Güncelleme
 
-- **Windows:** Uygulama, güncelleme kaynağı olarak GitHub Pages üzerindeki downloads/latest.json dosyasını kullanır. Yeni sürüm bildirimi geldiğinde indirme ve kurulum yalnızca sizin onayınızla başlar; indirilen dosya SHA-512 ile doğrulanır. Kurulum tamamlandığında uygulama otomatik yeniden açılır. Ayarlar → Uygulama güncelleyici ile kontrolü istediğiniz zaman tetikleyebilirsiniz.
-- **macOS ve Linux:** Self-update kapalıdır. Yeni sürümü [indirme sayfasından](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) veya [2.0.7 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/2.0.7) sayfasından elle alın.
-- **Not:** Tüm platform paketleri 2.0.7 kaynak derlemelerindendir; Windows güncelleyicisi indirilen dosyayı SHA-512 ile doğrular ve yalnızca onayınızla kurar.
+- **Windows:** Uygulama açılışta yeni sürümü denetler (ayarlanabilir). İndirme ve kurulum yalnızca
+  onayınızla başlar; dosya SHA-512 ile doğrulanır ve NSIS kurucusu sessiz modda çalışır. Portable
+  sürümde indirilen dosyayı elle kopyalamanız istenir.
+- **macOS / Linux:** Self-update kapalıdır; yeni sürümü indirme portalından elle alın.
 
 ## ❓ Sık sorulan sorular
 
-**İki pencere açılıyor mu?** Hayır. Tek örnek modu ikinci başlatmayı algılar ve mevcut pencereyi öne getirir.
+**İki pencere açılır mı?** Hayır. Tek örnek modu ikinci başlatmayı algılar ve mevcut pencereyi öne getirir.
 
-**Tepsi simgesi nerede?** Küçültüldüğünde sistem tepsisine iner; simgeye çift tıklamak veya Pencereyi göster kısayolu pencereyi geri getirir.
+**Tepsi simgesi nerede?** Küçültüldüğünde sistem tepsisine iner; simgeye çift tıklamak veya tepsi menüsünden
+**Pencereyi göster** seçmek pencereyi geri getirir. Tamamen çıkmak için tepsi menüsündeki **Çıkış** kullanılır.
 
-**Verilerim yükseltmede silinir mi?** Hayır. deleteAppDataOnUninstall: false ayarıyla kullanıcı ayarları ve yedekler korunur.
+**Yükseltmede verilerim silinir mi?** Hayır. Kullanıcı ayarları, yedekler ve karantina korunur
+(`deleteAppDataOnUninstall: false`).
 
-**winget kurulu değilse ne olur?** Kurulum exe’si winget’i algılar ve eksikse Microsoft’un resmi kaynağından sessizce kurar. Başarısız olursa uygulama yine kurulur; Ayarlar → Gerekli bileşenler alanından yeniden deneyebilirsiniz. Portable sürümde kurulumu siz başlatırsınız.
+**winget kurulu değilse?** Kurulum dosyası winget'i algılar ve eksikse resmi kaynaktan kurar. Başarısız
+olursa **Ayarlar → Gerekli bileşenler** bölümünden yeniden deneyebilirsiniz. Portable sürümde kurulumu siz başlatırsınız.
 
-**Hangi paket yöneticileri desteklenir?** Windows’ta winget, Chocolatey, npm ve Scoop; macOS/Linux’ta apt/dnf/pacman/flatpak/snap yalnızca salt-okunur arama ve listeleme için. Chocolatey, npm ve Scoop taramaları yalnızca ilgili araç kuruluysa seçilebilir. PowerShell 5.1 otomatik kurulamaz; Windows güncellemelerini kullanmanız gerekir.
+**Hangi paket yöneticileri desteklenir?** Windows'ta winget, Chocolatey, npm, Scoop; ayrıca platforma göre
+Homebrew, MacPorts, apt, dnf, pacman, flatpak, snap, pip, uv, Bun, .NET Tool ve PowerShell Gallery.
+macOS/Linux'ta sistem paket yöneticileri yalnızca salt-okunur arama/listeleme için kullanılır.
 
-**Windows’ta kötü amaçlı yazılım dosyalarını silebilir miyim?** Evet. Bulguları seçip açık onayla karantinaya alabilir, özgün konumuna geri yükleyebilir veya kalıcı silebilirsiniz; korumalı sistem yolları atlanır.
+**Yönetici izni neden gerekli?** Sürücü kurulumu, geri yükleme noktası, güvenlik duvarı ve kayıt defteri
+işlemleri yükseltilmiş oturum gerektirir. Uygulama her açılışta UAC onayı ister.
 
-**macOS/Linux’ta yazma işlemi var mı?** Hayır. Registry, UAC, hizmet ve paket kurulumu gibi yazma sekmeleri gizlidir; tarama salt okunurdur.
+**macOS/Linux'ta yazma işlemi var mı?** Hayır. Kayıt defteri, UAC, servis ve paket kurulumu gibi yazma
+sekmeleri gizlidir; taramalar salt okunurdur.
 
-**İç sürüm neden 2.0.7 görünüyor?** macOS paketleri 2.0.7, Windows paketleri 2.0.7, Linux paketleri 2.0.7 kaynak sürümünden derlenmiştir; 2.0.7 birleşik dağıtım etiketidir.
+## 🩺 Sorun giderme
+
+- **Uygulama açılmıyor:** UAC onayını reddetmediğinizden emin olun. SmartScreen/Gatekeeper uyarısını
+  "Yine de aç" ile geçin.
+- **macOS "uygulama hasarlı" diyorsa:** İmzasız paketlerde görülebilir. Terminalde
+  `xattr -cr "/Applications/Pars Sistem Yöneticisi.app"` çalıştırıp yeniden açmayı deneyin.
+- **winget bulunamıyor:** **Ayarlar → Gerekli bileşenler** üzerinden yeniden kurun; Windows Update'i güncelleyin.
+- **Güncelleme indirilemiyor:** Ağ bağlantısını, hedef sürücüde boş alanı ve güncelleme kaynağını kontrol edin.
+  Özet uyuşmazlığında dosya otomatik silinir.
+- **Linux AppImage açılmıyor:** `chmod +x` uygulayın; sandbox hatalarında `--no-sandbox` deneyin.
+- Günlükler ve yedekler `%LOCALAPPDATA%\ParsSistemYoneticisi\` (Windows) altındadır.
 
 ## 🔗 Bağlantılar
 
-- [Depo](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
-- [2.0.7 birleşik sürümü (Latest)](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/2.0.7)
-- [Windows 1.4.0 geçmiş sürümü](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.4.0)
-- [macOS 1.5.0 deneysel sürümü](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/macos-experimental-1_5_0)
+- [Depo ve kaynak kodu](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
+- [Son sürüm](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest)
 - [Tüm sürümler](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases)
 - [İndirme sayfası](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html)
 - [Tanıtım sitesi](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/)
 - [Blogger duyuru sayfası](https://parssistemyonetici.blogspot.com/)
-- [Güvenlik ve kaynak kodu](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/tree/main/src)
 
 ## ☕ Destek ve lisans
 
-Gönüllü destek için [Buy me a coffee](https://buymeacoffee.com/parssistemyonetici) bağlantısını kullanabilirsiniz. Tüm temel özellikler ücretsizdir.
+Gönüllü destek: [Buy me a coffee](https://buymeacoffee.com/parssistemyonetici). Temel özellikler ücretsizdir.
 
-Proje [MIT Lisansı](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/blob/main/LICENSE) ile dağıtılır. Telif hakkı: Copyright (c) 2026 Pars Sistem Yöneticisi. Üçüncü taraf bileşenler kendi lisanslarına tabidir.
-
+Proje [MIT Lisansı](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/blob/main/LICENSE) ile
+dağıtılır. Copyright (c) 2026 Pars Sistem Yöneticisi. Üçüncü taraf bileşenler kendi lisanslarına tabidir.
 
 ---
 
 <a id="english"></a>
 
-# 🇬🇧 Pars Sistem Yöneticisi — User Guide (English)
+# 🇬🇧 Pars System Manager — User Guide
 
 **Language / Dil:** [🇹🇷 Türkçe](#turkce) · [🇬🇧 English](#english)
 
-A system maintenance and software management panel for Windows, macOS and Linux. On Windows it includes winget-based write features; macOS and Linux use a read-only core. Current unified release: **2.0.7** (GitHub Latest).
+A system-maintenance and software-management panel for Windows, macOS and Linux. Windows provides
+winget-based write features; macOS and Linux run a read-only core. Current version: **2.0.8**.
 
-## 🆕 2.0.7 unified release
+- [Repository](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
+- [Latest release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest)
+- [Download portal](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html)
 
-- **15 new features:** Keyboard shortcuts, action undo, notification history, copy buttons, font scale, automatic theme, system health score, HTML report export, settings export/import, scheduled auto-scan, process manager, power plan selection, command-line interface, local API server and a crash reporter.
-- **16 package sources:** WinGet, Scoop, Chocolatey, Homebrew, MacPorts, APT, DNF, Pacman, Flatpak, Snap, pip, uv, npm, Bun, .NET Tool and PowerShell Gallery are supported. The six new sources are search/update only and are not added to the app catalog.
-- **Local API server:** Disabled by default and bound to `127.0.0.1` only; enabled from Settings with a token.
-- **Command-line interface:** `--cli` provides headless listing, search and update checks.
-- **Crash reports:** Unexpected errors are written as JSON to the `crash-reports` folder under user data.
-- **Safer restore points:** If a restore point cannot be created, the operation no longer stops silently; the user is asked whether to continue anyway.
-- **Manufacturer uninstaller-based leftover cleanup:** Leftover scanning opens automatically after the manufacturer uninstaller finishes; files and registry entries are deleted only after user selection and explicit confirmation.
-- **Pending restarts:** 3010/1641 and winget restart codes count as success; required restarts remain tracked until a real OS boot.
-- **Update controls:** Version/package-based ignore and restore, package details, retry for failed operations, cancel-all and a tray update counter were added.
-- **Disk Cleanup:** The total reclaimable space is shown after scanning.
-- **297-app library:** 48 entries were added using Patch My PC’s published application list as a reference, growing the Application Library from 249 to 297 records. Every new winget ID was verified against the package source.
-- **Manufacturer uninstallers:** Uninstall commands are no longer accepted from the renderer. The main process re-reads `UninstallString` and `QuietUninstallString` from the registry, prefers the quiet command in silent mode and uses winget only when no manufacturer uninstaller exists.
-- **One release, three platforms:** Windows installer/portable .exe, macOS arm64/x64 .dmg + .zip and Linux x64 AppImage + .deb are collected in the [2.0.7 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/2.0.7). Older releases remain in history.
-- **UI and verification:** The “missing recommended” counter was removed. TypeScript/Vite builds, install validation for all 297 entries, uninstall service/IPC smoke tests and POSIX write-denial checks are applied.
-- **Security model unchanged:** Administrator approval, explicit user consent, mandatory backups and the read-only POSIX core remain; write channels and self-update are disabled on macOS and Linux.
+## ⬇️ Installation
 
-## ⬇️ Quick start
+1. Download the package for your OS from the [latest release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest).
+2. **Windows:** run `Pars.Sistem.Yoneticisi.Setup.<version>.exe` and approve UAC. Existing data is kept
+   on upgrade. If winget is missing, the installer sets it up silently from Microsoft's official source.
+   Use `ParsSistemYoneticisi-Portable.exe` for the no-install build.
+3. **macOS:** download the arm64 or x64 `.dmg` / `.zip` and install with drag and drop. Packages are
+   unsigned, so allow them under **System Settings → Privacy & Security → Open Anyway**.
+4. **Linux:** `chmod +x` the AppImage and run it, or install the `.deb` with
+   `sudo apt install ./Pars.Sistem.Yoneticisi-<version>-x64.deb`.
+5. Verify the download with the SHA-256 checksums on the [download page](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html)
+   or the release's `SHA256SUMS-*.txt` files.
 
-1. Download the file for your operating system from the [2.0.7 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/2.0.7) page.
-2. **Windows:** run Pars.Sistem.Yoneticisi.Setup.2.0.7.exe and approve UAC. The installer detects older versions, preserves your data and silently installs winget.exe from the official Microsoft.WinGet.Client source when it is missing.
-3. **macOS:** download .dmg or .zip for arm64 or x64; install the DMG with drag and drop. The Gatekeeper warning is expected for an unsigned package; approve it in Settings → Privacy & Security.
-4. **Linux:** make x64.AppImage executable and run it, or install the .deb with sudo apt install ./Pars.Sistem.Yoneticisi-2.0.7-x64.deb. apt/dnf/pacman/flatpak/snap plus pip, uv, npm, Bun, .NET Tool and PowerShell Gallery are read-only search/listing tools; install, update and remove write actions are unavailable.
-5. For a no-install Windows build, use ParsSistemYoneticisi-Portable.exe. If winget is missing there, install it from Settings → Required components.
-6. Verify the download with the checksums on the [download page](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) or below.
+## 🚀 First steps
 
-Because the distribution is unsigned, SmartScreen may warn you; checksum verification confirms file integrity.
+- The app runs elevated on Windows and requests UAC approval at every launch.
+- Tabs are grouped under **General**, **Software Management**, **System Maintenance**, **Security**,
+  **Personalization** and **Configuration**; Settings is pinned at the bottom-left.
+- In **Settings** you can change the interface language (Turkish, English and 55 Electron language-pack
+  languages), the theme (Light Mode or Fluent Amber), exclusions and the update source.
+- Every file, folder or registry change asks for confirmation, and nothing is changed if a backup fails.
 
-## 🆕 Highlights from 1.4.0 (previous release)
+## 🧩 Features
 
-- **Eight read-only security engines:** signatures, heuristics, scripts, integrity, persistence, defender, hosts and browser. Each engine has its own progress/cancel control; scanned reports real inspected object counts.
-- **Usable findings report:** Search, engine/severity filters, text and JSON export; finding titles and details are translated in English.
-- **Full English coverage:** Main-process messages, validation errors, updater communication and the 480-key application catalog are localized. No visible Turkish JSX or missing/duplicate keys remain.
-- **Colorful icons:** Color favicons in the catalog; installed-app icons via DisplayIcon for up to 500 apps.
-- **Restart after update:** The NSIS installer relaunches the app automatically; portable builds do not restart automatically.
-- **Security model unchanged:** Administrator permission, explicit approval, mandatory backups, read-only scanning, timeouts and exclusions are unchanged.
+- **Software:** multi-source update scanning and updating, installed-app management with confirmed
+  uninstall, package backup/restore, a 297-app library and app search.
+- **Maintenance:** disk cleanup, duplicate/large/empty file scanning, disk analysis, system repair,
+  drivers, startup and scheduled-task management, scheduled maintenance.
+- **Security:** firewall audit, an eight-engine read-only malware scan (with quarantine, restore and
+  permanent deletion for selected findings on Windows), registry audit and POSIX Audit on macOS/Linux.
+- **Personalization:** reversible system settings, optimization profiles, DNS comparison, privacy
+  settings and the Windows 10/11 context-menu switch.
+- **Configuration:** language, theme, startup behavior, exclusions, required components, update
+  settings, backup folders and license/support links.
 
-**Carried over from 1.3.0:**
+## 🔐 Security
 
-- **App icons completed:** All 35 existing icons were audited across 249 applications; 127 new icons were added and 7 broken favicon links were fixed. No missing or incorrect logos remain in the library.
-- **Verified icon sources:** 155 apps use Simple Icons vector logos (pinned `16.38.1`), 6 use verified direct URLs and 1 uses a local SVG. There are 162 open icons and 87 working favicon fallbacks; every URL returned HTTP 200.
-- **Full verification:** 0 invalid brand slugs, 0 broken direct icons and 0 broken favicons. PotPlayer's resetting favicon URL was replaced with a working service.
-- **New screenshots:** Home, Updates, Installed Applications, Application Library and context-menu images were retaken from the 1.3.0 interface.
-- **Carried over from 1.2.0:** Vector UI icons, the 249-app catalog and automatic winget installation from the official Microsoft source when missing all remain.
-
-- **winget setup added to the installer:** after copying files, NSIS checks for `winget.exe`. If it is missing, it runs the embedded `install-winget.ps1` with administrator rights and no console window, applies `Repair-WinGetPackageManager -AllUsers` through Microsoft.WinGet.Client, and verifies the result.
-- **Silent-update compatible:** during `/S --updated`, no extra window or confirmation dialog appears; the installer's UAC prompt is sufficient.
-- **Fault tolerance:** if winget cannot be installed, the application installation completes, a warning is written to the NSIS log, and the operation can be retried from **Required components**.
-- **Upgrading from 1.0.9 / 1.0.8:** version labels are identical across all channels; download links point directly to GitHub Releases; Application Library cards are grouped by category headings; installation error reporting and free-space checks are active.
-- **Security model unchanged:** administrator permission, explicit confirmation, mandatory backups, read-only scanning by default and protected registry/folder rules are unchanged.
-
-## 🧩 What it can do
-
-| Area | Description |
-| --- | --- |
-| **Home** | CPU, RAM, free storage and disk volume names; system summary. |
-| **Installed Apps** | Lists installed software; re-reads the manufacturer’s `UninstallString` / `QuietUninstallString` in the main process for confirmed removal, falls back to winget when needed and offers residue scanning. |
-| **Updates** | Read-only scanning from winget plus Chocolatey, npm and Scoop; icons and current-version badge. |
-| **Malware** | Eight local engines with search/filter and text/JSON reports. Scanning is read-only; on Windows selected files can be quarantined, restored or permanently deleted with explicit confirmation. No process termination or registry writes. |
-| **Application Library** | **297 verified** winget, Chocolatey, npm and Scoop entries in 9 categories; search, source/category filters, ready-made kits and selective bulk installation. |
-| **Disk Cleanup** | Safe cache folders with protection and explicit approval. |
-| **Registry** | Read-only scanning; limited fixes with a mandatory `.reg` backup. |
-| **Backup / Restore** | Package-list backup with `winget export` and selective restore. |
-| **File Scanner / Disk Analysis** | Duplicate, large and empty files; read-only space analysis. |
-| **Startup, Services, Network, Privacy** | Advanced auditing; approval and backup for changes. |
-
-## 🔐 Security approach
-
-- The app runs as administrator; destructive operations require explicit approval.
-- Registry scanning is read-only by default. `UserChoice`, COM/CLSID, services, SharedDLLs, fonts and ODBC entries are never deleted automatically.
-- If a backup cannot be created, no change is made; backups are stored under `%LOCALAPPDATA%\ParsSistemYoneticisi\`.
-- On Windows, quarantine, restore and permanent deletion of malware findings apply only to selected files with explicit confirmation; protected system paths, symbolic links and excluded locations are skipped.
-- Disk cleanup never targets `WinSxS`, `C:\Windows\Installer`, `catroot2`, system volume information or the Recycle Bin directly.
-- Downloaded update files are verified with SHA-512; installation does not start if the checksum does not match.
-- External links open only on approved HTTPS addresses.
-- Package managers require explicit approval unless enterprise silent component installation is enabled.
-
-## ⬇️ Download and verification
-
-All files are on the [2.0.7 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/2.0.7) page:
-
-- **Windows:** `Pars.Sistem.Yoneticisi.Setup.2.0.7.exe` and `ParsSistemYoneticisi-Portable.exe`
-- **macOS:** `Pars.Sistem.Yoneticisi-2.0.7-<arch>.dmg` / `.zip` for arm64 and x64
-- **Linux:** `Pars.Sistem.Yoneticisi-2.0.7-x64.AppImage` and `Pars.Sistem.Yoneticisi-2.0.7-x64.deb`
-
-For current SHA-256 values, use the [download page](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html), the Windows table in the release notes, [SHA256SUMS-macOS.txt](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/download/2.0.7/SHA256SUMS-macOS.txt) (macOS) and [SHA256SUMS-Linux.txt](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/download/2.0.7/SHA256SUMS-Linux.txt) (Linux).
-
-**Platform security:** the macOS and Linux cores are read-only; registry/UAC/service write tabs are hidden. The defender engine is available on Windows only. On Linux, apt/dnf/pacman/flatpak/snap are not used for install, update or remove, and self-update is disabled on macOS and Linux.
+- Admin approval, explicit user consent and mandatory backups; no change is made when a backup fails.
+- Registry scanning is read-only; `UserChoice`, COM/CLSID, service, SharedDLLs, font and ODBC entries are
+  never changed automatically.
+- Disk cleanup never targets `WinSxS`, `C:\Windows\Installer`, `catroot2`, System Volume Information or
+  the Recycle Bin directly.
+- Downloaded updates are verified with SHA-512; installation does not start on a mismatch.
+- External links open only on allowlisted HTTPS addresses.
+- Write channels and self-update are disabled on macOS and Linux.
 
 ## 🔄 Updates
 
-- **Windows:** the app uses downloads/latest.json on GitHub Pages as its update source. Download and installation start only with your approval and the downloaded file is verified with SHA-512. The app relaunches automatically when the installer finishes. Trigger the check any time via Settings → App updater.
-- **macOS and Linux:** self-update is disabled. Get new versions manually from the [download page](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html) or the [2.0.7 release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/2.0.7) page.
-- **Note:** All platform packages are built from 2.0.7 sources; the Windows updater verifies downloads with SHA-512 and installs only with your approval.
+- **Windows:** the app checks for updates at startup (configurable). Download and installation start only
+  with your approval; the file is SHA-512 verified and the NSIS installer runs silently.
+- **macOS / Linux:** self-update is disabled; get new versions from the download portal.
 
-## ❓ Frequently asked questions
+## ❓ FAQ
 
-**Do two windows open?** No. Single-instance mode detects the second launch and brings the existing window to the front.
+**Do two windows open?** No. Single-instance mode brings the existing window to the front.
 
-**Where is the tray icon?** When minimized, it goes to the system tray; double-clicking the icon or using the Show window shortcut restores the window.
+**Where is the tray icon?** Minimizing sends the window to the tray; double-click the icon or choose
+**Show window**. Use **Exit** in the tray menu to quit completely.
 
-**Is my data deleted during an upgrade?** No. With deleteAppDataOnUninstall: false, user settings and backups are preserved.
+**Is my data removed on upgrade?** No. User settings, backups and quarantine are preserved.
 
-**What if winget is not installed?** The setup exe detects winget and installs it silently from Microsoft’s official source if missing. If that fails, the app still installs; retry from Settings → Required components. In the portable build, you start the installation yourself.
+**What if winget is missing?** The installer detects it and sets it up from the official source; retry
+from **Settings → Required components** if that fails.
 
-**Which package managers are supported?** On Windows, winget, Chocolatey, npm and Scoop. On macOS/Linux, apt/dnf/pacman/flatpak/snap are read-only search and listing tools only. Chocolatey, npm and Scoop scans are selectable only when the corresponding tool is installed. PowerShell 5.1 cannot be installed automatically; use Windows updates.
+**Which package managers are supported?** winget, Chocolatey, npm and Scoop on Windows, plus Homebrew,
+MacPorts, apt, dnf, pacman, flatpak, snap, pip, uv, Bun, .NET Tool and PowerShell Gallery depending on
+platform. macOS/Linux system managers are read-only search/listing tools.
 
-**Can I delete malware files on Windows?** Yes. You can select findings and, with explicit confirmation, quarantine, restore to their original location, or permanently delete them; protected system paths are skipped.
+**Are there write actions on macOS/Linux?** No. Registry, UAC, service and package-install tabs are
+hidden and scans are read-only.
 
-**Are there write actions on macOS/Linux?** No. Registry, UAC, service and package-install tabs are hidden; scanning is read-only.
+## 🩺 Troubleshooting
 
-**Why does the internal version show 2.0.7?** macOS files come from 2.0.7, Windows and Linux from 2.0.7 sources; 2.0.7 is the unified distribution label.
+- **App does not start:** make sure UAC was approved and bypass SmartScreen/Gatekeeper with "Open anyway".
+- **macOS reports the app is damaged:** common with unsigned packages; run
+  `xattr -cr "/Applications/Pars Sistem Yöneticisi.app"` in Terminal and reopen.
+- **winget not found:** reinstall it from **Settings → Required components** and update Windows.
+- **Update cannot be downloaded:** check the connection, free space on the target drive and the update
+  source. A checksum mismatch deletes the file automatically.
+- **Linux AppImage does not start:** apply `chmod +x`; try `--no-sandbox` if the sandbox fails.
 
 ## 🔗 Links
 
 - [Repository](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
-- [2.0.7 unified release (Latest)](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/2.0.7)
-- [Windows 1.4.0 previous release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/1.4.0)
-- [macOS 1.5.0 experimental release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/tag/macos-experimental-1_5_0)
+- [Latest release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest)
 - [All releases](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases)
 - [Download page](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/download.html)
 - [Project website](https://pars-sistem-yonetici.github.io/pars-sistem-yoneticisi/)
 - [Blogger announcement page](https://parssistemyonetici.blogspot.com/)
-- [Security and source code](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/tree/main/src)
 
 ## ☕ Support and license
 
-You can use the [Buy me a coffee](https://buymeacoffee.com/parssistemyonetici) link for voluntary support. All core features are free.
+Voluntary support: [Buy me a coffee](https://buymeacoffee.com/parssistemyonetici). Core features are free.
 
-The project is distributed under the [MIT License](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/blob/main/LICENSE). Copyright: Copyright (c) 2026 Pars Sistem Yöneticisi. Third-party components are subject to their own licenses.
+Distributed under the [MIT License](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/blob/main/LICENSE).
+Copyright (c) 2026 Pars Sistem Yöneticisi. Third-party components keep their own licenses.
