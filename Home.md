@@ -4,7 +4,7 @@
 
 **Dil / Language:** [🇹🇷 Türkçe](#turkce) · [🇬🇧 English](#english)
 
-Windows 10/11 için sistem bakımı ve yazılım yönetimi paneli. Uygulama yalnızca Windows için derlenir; yazma işlemleri açık onay, geri yükleme noktası ve zorunlu yedekle yapılır.
+Windows 10/11 için sistem bakımı ve yazılım yönetimi paneli. Uygulama yalnızca Windows için derlenir; yazma işlemleri açık onay, geri yükleme noktası ve zorunlu yedekle yapılır. Güncel sürüm: **3.2.0**. Arayüzde `Ctrl+K` komut paleti, Açık/Koyu/Sistem teması ve beş aksan rengi bulunur.
 
 - [Depo](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
 - [Son sürüm](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest)
@@ -23,7 +23,8 @@ Paketler imzasızdır; SmartScreen uyarısı görülebilir. Özet doğrulaması 
 
 - Uygulama yönetici olarak açılır; her başlatmada UAC onayı istenir.
 - Sol menü sekmeleri **Genel**, **Yazılım Yönetimi**, **Sistem Bakımı**, **Optimizasyon & Ağ**, **Güvenlik** ve **Yapılandırma** gruplarında toplanır. Ayarlar sol alt köşededir.
-- **Ayarlar** bölümünden dili (Türkçe, İngilizce ve Electron dil paketlerindeki 55 dil), temayı (Açık Mod veya Fluent Amber), hariç tutulan klasörleri ve güncelleme kaynağını değiştirebilirsiniz.
+- **Ayarlar** bölümünden dili (Türkçe, İngilizce ve Electron dil paketlerindeki 55 dil), temayı (Açık / Koyu / Sistem), aksan rengini (Amber, Mavi, Yeşil, Mor, Gül), hariç tutulan klasörleri ve güncelleme kaynağını değiştirebilirsiniz.
+- `Ctrl+K` komut paletiyle sekmeler arasında arama yapıp klavyeyle gezinebilirsiniz.
 - Dosya, klasör veya kayıt defteri değiştiren işlemlerde onay penceresi çıkar; yedek alınamazsa işlem yapılmaz.
 
 ## 🧩 Özellikler
@@ -108,7 +109,7 @@ Proje [MIT Lisansı](https://github.com/pars-sistem-yonetici/pars-sistem-yonetic
 
 **Language / Dil:** [🇹🇷 Türkçe](#turkce) · [🇬🇧 English](#english)
 
-A system-maintenance and software-management panel for Windows 10/11. The application is built for Windows only; write actions require explicit consent, a restore point and mandatory backups.
+A system-maintenance and software-management panel for Windows 10/11. The application is built for Windows only; write actions require explicit consent, a restore point and mandatory backups. Current version: **3.2.0**. The interface offers a `Ctrl+K` command palette, Light/Dark/System theme modes and five accent colors.
 
 - [Repository](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi)
 - [Latest release](https://github.com/pars-sistem-yonetici/pars-sistem-yoneticisi/releases/latest)
@@ -127,7 +128,8 @@ Packages are unsigned, so SmartScreen may warn you; checksum verification confir
 
 - The app runs elevated and requests UAC approval at every launch.
 - Tabs are grouped under **General**, **Software Management**, **System Maintenance**, **Optimization & Network**, **Security** and **Configuration**; Settings is pinned at the bottom-left.
-- In **Settings** you can change the language (Turkish, English and 55 Electron language-pack languages), the theme (Light Mode or Fluent Amber), exclusions and the update source.
+- In **Settings** you can change the language (Turkish, English and 55 Electron language-pack languages), the theme (Light / Dark / System), the accent color (Amber, Blue, Green, Purple, Rose), exclusions and the update source.
+- Press `Ctrl+K` to search and navigate tabs from the command palette.
 - Every file, folder or registry change asks for confirmation, and nothing is changed if a backup fails.
 
 ## 🧩 Features
